@@ -1,0 +1,406 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HubDirectory from '../../components/HubDirectory.astro';
+
+const faqs = [
+  {
+    question: "O que é Dívida Kármica na numerologia?",
+    answer: "Números de Dívida Kármica (13, 14, 16, 19) indicam lições de vidas passadas que você precisa abordar nesta vida. Esses números aparecem quando seus números principais (Caminho de Vida, Expressão ou outros) reduzem a esses números específicos de dois dígitos. Eles representam áreas onde você pode enfrentar desafios recorrentes até aprender as lições associadas."
+  },
+  {
+    question: "Quais são os números de Dívida Kármica?",
+    answer: "Existem quatro números de Dívida Kármica na numerologia: 13, 14, 16 e 19. Cada carrega lições específicas: 13 (aprender a trabalhar duro e evitar preguiça), 14 (aprender moderação e evitar excesso), 16 (aprender humildade e evitar ego) e 19 (aprender independência e evitar egoísmo)."
+  },
+  {
+    question: "Como sei se tenho Dívida Kármica?",
+    answer: "Você tem Dívida Kármica se algum dos seus números principais (Caminho de Vida, Expressão, Impulso da Alma, Personalidade ou Aniversário) reduzir para 13, 14, 16 ou 19 durante o cálculo. Por exemplo, se seu cálculo do Caminho de Vida der 13/4, você tem número de Dívida Kármica 13. Use esta calculadora para verificar todos seus números principais para Dívida Kármica."
+  },
+  {
+    question: "A Dívida Kármica pode ser limpa?",
+    answer: "A Dívida Kármica não é 'limpa' no sentido tradicional — em vez disso, as lições associadas são aprendidas através de experiências de vida. Uma vez que você trabalha conscientemente e integra as lições, os desafios associados ao número de Dívida Kármica tendem a diminuir. A consciência é o primeiro passo para abordar a Dívida Kármica."
+  }
+];
+---
+
+<Layout
+  title="Calculadora de Dívida Kármica | Lições de Vidas Passadas"
+  description="✨ Calcule seus números de Dívida Kármica a partir do seu nome e data de nascimento. Descubra lições de vidas passadas e padrões kármicos. Ferramenta de numerologia 100% gratuita."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href="https://namenumerologyhub.com/karmic-debt-calculator" />
+    <link rel="alternate" hreflang="pt-BR" href="https://namenumerologyhub.com/pt/karmic-debt-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://namenumerologyhub.com/karmic-debt-calculator" />
+  </Fragment>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Dívida Kármica",
+    "url": "https://namenumerologyhub.com/pt/karmic-debt-calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "description": "Calcule seus números de Dívida Kármica a partir do nome e data de nascimento. Descubra lições de vidas passadas e padrões kármicos.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="mb-10 text-center no-print">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4 bg-red-500/10 text-red-400 border border-red-500/20">
+        Insights de Vidas Passadas
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight themed-text mb-4">
+        Calculadora de Dívida <span class="gradient-text">Kármica</span>
+      </h1>
+      <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+        Calcule seus números de Dívida Kármica a partir do seu nome e data de nascimento. Descubra lições de vidas passadas e padrões kármicos que você pode estar trabalhando nesta vida.
+      </p>
+    </div>
+
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10 no-print border border-red-500/20 bg-zinc-900/60 shadow-xl">
+      <form id="karmicDebtForm" class="space-y-6">
+        <div>
+          <label for="fullNameInput" class="block text-sm font-semibold themed-text mb-2">
+            Nome Completo <span class="text-red-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullNameInput"
+            required
+            placeholder="ex. Alexandre James Vance"
+            class="themed-input w-full rounded-xl px-4 py-3.5 text-base md:text-lg focus:ring-2 focus:ring-red-500"
+          />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="birthMonth" class="block text-sm font-semibold themed-text mb-2">
+              Mês de Nascimento <span class="text-red-400">*</span>
+            </label>
+            <select
+              id="birthMonth"
+              required
+              class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-red-500"
+            >
+              <option value="">Mês</option>
+              {Array.from({ length: 12 }, (_, i) => (
+                <option value={i + 1}>{i + 1}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="birthDay" class="block text-sm font-semibold themed-text mb-2">
+              Dia de Nascimento <span class="text-red-400">*</span>
+            </label>
+            <select
+              id="birthDay"
+              required
+              class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-red-500"
+            >
+              <option value="">Dia</option>
+              {Array.from({ length: 31 }, (_, i) => (
+                <option value={i + 1}>{i + 1}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="birthYear" class="block text-sm font-semibold themed-text mb-2">
+              Ano de Nascimento <span class="text-red-400">*</span>
+            </label>
+            <input
+              type="number"
+              id="birthYear"
+              required
+              min="1900"
+              max="2026"
+              placeholder="1990"
+              class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-red-500"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-red-600 via-rose-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white text-base font-bold px-6 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-red-500/25 hover:-translate-y-0.5"
+        >
+          Calcular Dívida Kármica 🔮
+        </button>
+      </form>
+    </div>
+
+    <div id="resultsSection" class="hidden print:block">
+      <div class="themed-card rounded-2xl p-6 md:p-10 border border-red-500/30 bg-zinc-900/80">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold themed-text">Sua Análise de Dívida Kármica</h2>
+          <button id="printBtn" class="no-print text-sm themed-text-2 hover:themed-text flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Imprimir
+          </button>
+        </div>
+
+        <div id="karmicDebtResults">
+          <!-- Results will be populated by JavaScript -->
+        </div>
+
+        <div id="noKarmicDebt" class="hidden text-center py-8">
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="text-xl font-bold themed-text mb-2">Nenhuma Dívida Kármica Detectada</h3>
+          <p class="themed-text-2">Com base no seu nome e data de nascimento, nenhum dos seus números principais reduz para números de Dívida Kármica (13, 14, 16, 19). Isso sugere que você pode ter uma 'ficha limpa' relativa para esta vida, ou suas lições kármicas são mais sutis.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-6 text-center">Os Quatro Números de Dívida Kármica</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 rounded-xl bg-red-950/20 border border-red-500/20">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center text-xl font-bold text-red-400">13</div>
+            <div>
+              <h3 class="font-bold themed-text">A Lição do Trabalho</h3>
+              <p class="text-xs text-zinc-500">Reduz para 4</p>
+            </div>
+          </div>
+          <p class="text-sm themed-text-2">Lição: Aprender a trabalhar duro e evitar preguiça. Supere a tendência de tomar atalhos e desenvolva disciplina através de esforço consistente.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-orange-950/20 border border-orange-500/20">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center text-xl font-bold text-orange-400">14</div>
+            <div>
+              <h3 class="font-bold themed-text">A Lição da Liberdade</h3>
+              <p class="text-xs text-zinc-500">Reduz para 5</p>
+            </div>
+          </div>
+          <p class="text-sm themed-text-2">Lição: Aprender moderação e evitar excesso. Supere tendências para vício, indulgência excessiva e instabilidade encontrando equilíbrio.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-yellow-950/20 border border-yellow-500/20">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center text-xl font-bold text-yellow-400">16</div>
+            <div>
+              <h3 class="font-bold themed-text">A Destruição do Ego</h3>
+              <p class="text-xs text-zinc-500">Reduz para 7</p>
+            </div>
+          </div>
+          <p class="text-sm themed-text-2">Lição: Aprender humildade e evitar ego. Supere orgulho e arrogância abraçando humildade e reconhecendo o valor em todos os seres.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-purple-950/20 border border-purple-500/20">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-xl font-bold text-purple-400">19</div>
+            <div>
+              <h3 class="font-bold themed-text">A Lição da Independência</h3>
+              <p class="text-xs text-zinc-500">Reduz para 1</p>
+            </div>
+          </div>
+          <p class="text-sm themed-text-2">Lição: Aprender independência e evitar egoísmo. Supere a necessidade de controlar outros e ficar de pé sozinho enquanto serve o bem maior.</p>
+        </div>
+      </div>
+    </div>
+
+    <HubDirectory isPt={true} currentPath="/pt/karmic-debt-calculator" />
+
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Perguntas Frequentes</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chaldeanMap: Record<string, number> = {
+      'A': 1, 'I': 1, 'J': 1, 'Q': 1, 'Y': 1,
+      'B': 2, 'K': 2, 'R': 2,
+      'C': 3, 'G': 3, 'L': 3, 'S': 3,
+      'D': 4, 'M': 4, 'T': 4,
+      'E': 5, 'H': 5, 'N': 5, 'X': 5,
+      'U': 6, 'V': 6, 'W': 6,
+      'O': 7, 'Z': 7,
+      'F': 8, 'P': 8
+    };
+
+    const karmicDebtNumbers = [13, 14, 16, 19];
+
+    const karmicDebtMeanings: Record<number, { name: string, lesson: string, challenge: string, advice: string }> = {
+      13: {
+        name: 'A Lição do Trabalho',
+        lesson: 'Você deve aprender o valor do trabalho duro e evitar a tentação de tomar atalhos. Em uma vida passada, você pode ter evitado trabalho ou dependido de outros.',
+        challenge: 'Preguiça, procrastinação, sentir que o trabalho é abaixo de você, esperar que outros façam coisas para você.',
+        advice: 'Abraçe disciplina e esforço consistente. Tenha orgulho do seu trabalho e entenda que conquista verdadeira vem através de trabalho dedicado.'
+      },
+      14: {
+        name: 'A Lição da Liberdade',
+        lesson: 'Você deve aprender moderação e equilíbrio. Em uma vida passada, você pode ter abusado da liberdade ou se entregado excessivamente a prazeres.',
+        challenge: 'Vício, indulgência excessiva, instabilidade, falta de autocontrole, perseguir liberdade sem responsabilidade.',
+        advice: 'Encontre equilíbrio em todas as coisas. Pratique moderação e entenda que verdadeira liberdade vem com responsabilidade.'
+      },
+      16: {
+        name: 'A Destruição do Ego',
+        lesson: 'Você deve aprender humildade e deixar ir o ego. Em uma vida passada, você pode ter sido arrogante ou abusou do poder.',
+        challenge: 'Orgulho, arrogância, necessidade de reconhecimento, dificuldade em aceitar críticas, decisões guiadas pelo ego.',
+        advice: 'Pratique humildade e reconheça o valor em todas as pessoas. Deixe ir a necessidade de validação externa e encontre força em serviço.'
+      },
+      19: {
+        name: 'A Lição da Independência',
+        lesson: 'Você deve aprender a ficar de pé sozinho enquanto evita egoísmo. Em uma vida passada, você pode ter sido excessivamente dependente ou controlador.',
+        challenge: 'Egoísmo, necessidade de controlar outros, dificuldade em confiar, medo de dependência, isolamento.',
+        advice: 'Desenvolva independência saudável enquanto aprende a cooperar com outros. Confie em suas habilidades sem precisar controlar tudo.'
+      }
+    };
+
+    function reduceNumber(num: number): number {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+      }
+      return num;
+    }
+
+    function checkKarmicDebt(num: number): number | null {
+      if (karmicDebtNumbers.includes(num)) {
+        return num;
+      }
+      return null;
+    }
+
+    function calculateExpressionNumber(name: string): { number: number, intermediate: number } {
+      const upperName = name.toUpperCase().replace(/[^A-Z]/g, '');
+      let total = 0;
+      for (const char of upperName) {
+        if (chaldeanMap[char]) {
+          total += chaldeanMap[char];
+        }
+      }
+      const intermediate = total;
+      const reduced = reduceNumber(total);
+      return { number: reduced, intermediate };
+    }
+
+    function calculateLifePathNumber(month: number, day: number, year: number): { number: number, intermediate: number } {
+      const monthReduced = reduceNumber(month);
+      const dayReduced = reduceNumber(day);
+      const yearReduced = reduceNumber(year);
+      const total = monthReduced + dayReduced + yearReduced;
+      const intermediate = total;
+      const reduced = reduceNumber(total);
+      return { number: reduced, intermediate };
+    }
+
+    const form = document.getElementById('karmicDebtForm') as HTMLFormElement;
+    const resultsSection = document.getElementById('resultsSection') as HTMLElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('fullNameInput') as HTMLInputElement;
+      const monthInput = document.getElementById('birthMonth') as HTMLSelectElement;
+      const dayInput = document.getElementById('birthDay') as HTMLSelectElement;
+      const yearInput = document.getElementById('birthYear') as HTMLInputElement;
+
+      const name = nameInput.value.trim();
+      const month = parseInt(monthInput.value);
+      const day = parseInt(dayInput.value);
+      const year = parseInt(yearInput.value);
+
+      if (!name || !month || !day || !year) return;
+
+      const expression = calculateExpressionNumber(name);
+      const lifePath = calculateLifePathNumber(month, day, year);
+
+      const karmicDebts: Array<{ source: string, number: number, meaning: any }> = [];
+
+      const exprKarmic = checkKarmicDebt(expression.intermediate);
+      if (exprKarmic) {
+        karmicDebts.push({
+          source: 'Número de Expressão',
+          number: exprKarmic,
+          meaning: karmicDebtMeanings[exprKarmic]
+        });
+      }
+
+      const lpKarmic = checkKarmicDebt(lifePath.intermediate);
+      if (lpKarmic) {
+        karmicDebts.push({
+          source: 'Número do Caminho de Vida',
+          number: lpKarmic,
+          meaning: karmicDebtMeanings[lpKarmic]
+        });
+      }
+
+      const resultsDiv = document.getElementById('karmicDebtResults')!;
+      const noKarmicDiv = document.getElementById('noKarmicDebt')!;
+
+      if (karmicDebts.length > 0) {
+        resultsDiv.innerHTML = karmicDebts.map(kd => `
+          <div class="mb-6 p-4 rounded-xl bg-red-950/20 border border-red-500/30">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-12 h-12 rounded-lg bg-red-500/20 flex items-center justify-center text-2xl font-bold text-red-400">${kd.number}</div>
+              <div>
+                <h3 class="font-bold themed-text">${kd.meaning.name}</h3>
+                <p class="text-xs text-zinc-500">Encontrado em: ${kd.source}</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm themed-text-2">
+              <p><strong class="themed-text">Lição:</strong> ${kd.meaning.lesson}</p>
+              <p><strong class="themed-text">Desafio:</strong> ${kd.meaning.challenge}</p>
+              <p><strong class="themed-text">Conselho:</strong> ${kd.meaning.advice}</p>
+            </div>
+          </div>
+        `).join('');
+        resultsDiv.classList.remove('hidden');
+        noKarmicDiv.classList.add('hidden');
+      } else {
+        resultsDiv.classList.add('hidden');
+        noKarmicDiv.classList.remove('hidden');
+      }
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

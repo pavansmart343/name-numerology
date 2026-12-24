@@ -1,0 +1,352 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HubDirectory from '../../components/HubDirectory.astro';
+
+const faqs = [
+  {
+    question: "O que é um Número de Aniversário na numerologia?",
+    answer: "O Número de Aniversário é derivado do dia do mês em que você nasceu (1-31). Revela seus talentos naturais, habilidades e os dons especiais que você traz para o mundo. Ao contrário do Número do Caminho de Vida que considera sua data de nascimento completa, o Número de Aniversário foca especificamente no dia em que você nasceu e representa um de seus números da sorte principais."
+  },
+  {
+    question: "Como calculo meu Número de Aniversário?",
+    answer: "Simplesmente pegue o dia do mês em que você nasceu e reduza a um único dígito (ou mantenha como 11, 22 ou 33 se aplicável). Por exemplo, se você nasceu no dia 15, seu Número de Aniversário é 1+5=6. Se nasceu no dia 29, é 2+9=11 (um Número Mestre). Se nasceu no dia 5, seu Número de Aniversário é simplesmente 5."
+  },
+  {
+    question: "Qual é a diferença entre Número de Aniversário e Número do Caminho de Vida?",
+    answer: "O Número do Caminho de Vida usa sua data de nascimento completa (mês, dia, ano) e representa a jornada geral de sua vida e propósito. O Número de Aniversário usa apenas o dia de nascimento e representa seus talentos naturais e habilidades especiais. Ambos são importantes, mas o Número de Aniversário é mais focado em seus dons inatos."
+  },
+  {
+    question: "Meu Número de Aniversário é um número da sorte para mim?",
+    answer: "Sim! Seu Número de Aniversário é considerado um de seus números da sorte mais pessoais. É a vibração com a qual você nasceu e pode ser usado ao tomar decisões importantes, escolher datas para eventos ou até mesmo em jogos de azar. Muitas pessoas consideram seu número da sorte principal."
+  }
+];
+---
+
+<Layout
+  title="Calculadora de Número de Aniversário | Número do Dia de Sorte"
+  description="✨ Calcule seu Número de Aniversário a partir do seu dia de nascimento. Descubra seus talentos naturais, habilidades especiais e um de seus números da sorte principais. 100% gratuito."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href="https://namenumerologyhub.com/birthday-calculator" />
+    <link rel="alternate" hreflang="pt-BR" href="https://namenumerologyhub.com/pt/birthday-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://namenumerologyhub.com/birthday-calculator" />
+  </Fragment>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Número de Aniversário",
+    "url": "https://namenumerologyhub.com/pt/birthday-calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "description": "Calcule seu Número de Aniversário a partir do seu dia de nascimento. Descubra seus talentos naturais e habilidades especiais.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="mb-10 text-center no-print">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4 bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        Ferramenta de Dia de Sorte
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight themed-text mb-4">
+        Calculadora de Número de <span class="gradient-text">Aniversário</span>
+      </h1>
+      <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+        Calcule seu Número de Aniversário a partir do dia em que você nasceu. Descubra seus talentos naturais, habilidades especiais e um de seus números da sorte principais.
+      </p>
+    </div>
+
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10 no-print border border-amber-500/20 bg-zinc-900/60 shadow-xl">
+      <form id="birthdayForm" class="space-y-6">
+        <div>
+          <label for="birthDayInput" class="block text-sm font-semibold themed-text mb-2">
+            Selecione Seu Dia de Nascimento <span class="text-red-400">*</span>
+          </label>
+          <select
+            id="birthDayInput"
+            required
+            class="themed-input w-full rounded-xl px-4 py-3.5 text-base md:text-lg focus:ring-2 focus:ring-amber-500"
+          >
+            <option value="">Selecione o dia (1-31)</option>
+            {Array.from({ length: 31 }, (_, i) => (
+              <option value={i + 1}>{i + 1}</option>
+            ))}
+          </select>
+          <p class="mt-2 text-xs text-zinc-500">Usa apenas o dia de nascimento (não mês ou ano)</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white text-base font-bold px-6 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-amber-500/25 hover:-translate-y-0.5"
+        >
+          Calcular Número de Aniversário 🎂
+        </button>
+      </form>
+    </div>
+
+    <div id="resultsSection" class="hidden print:block">
+      <div class="themed-card rounded-2xl p-6 md:p-10 border border-amber-500/30 bg-zinc-900/80">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold themed-text">Sua Análise de Aniversário</h2>
+          <button id="printBtn" class="no-print text-sm themed-text-2 hover:themed-text flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Imprimir
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+            <div class="text-4xl font-black gradient-text mb-2" id="birthdayNumber">-</div>
+            <div class="text-sm themed-text-2 font-medium">Número de Aniversário</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="rulingPlanet">-</div>
+            <div class="text-sm themed-text-2 font-medium">Planeta Regente</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-green-500/10 border border-green-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="luckyStatus">-</div>
+            <div class="text-sm themed-text-2 font-medium">Status de Sorte</div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Talentos Naturais</h3>
+          <p class="themed-text-2 leading-relaxed" id="naturalTalents">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Habilidades Especiais</h3>
+          <p class="themed-text-2 leading-relaxed" id="specialAbilities">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Elementos da Sorte</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="luckyElements">
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Cor da Sorte</div>
+              <div class="text-sm themed-text font-medium" id="luckyColor">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Dia da Sorte</div>
+              <div class="text-sm themed-text font-medium" id="luckyDay">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Pedra da Sorte</div>
+              <div class="text-sm themed-text font-medium" id="luckyStone">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Melhor Para</div>
+              <div class="text-sm themed-text font-medium" id="bestFor">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <HubDirectory isPt={true} currentPath="/pt/birthday-calculator" />
+
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Perguntas Frequentes</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const birthdayMeanings: Record<number, { planet: string, talents: string, abilities: string, luckyColor: string, luckyDay: string, luckyStone: string, bestFor: string }> = {
+      1: {
+        planet: 'Sol ☀️',
+        talents: 'Liderança natural, independência, inovação, espírito pioneiro. Você se destaca em iniciar novos empreendimentos.',
+        abilities: 'Automotivação, determinação, pensamento original, capacidade de inspirar outros.',
+        luckyColor: 'Ouro, Laranja, Vermelho',
+        luckyDay: 'Domingo, 1º, 10º, 19º, 28º',
+        luckyStone: 'Rubi, Granada',
+        bestFor: 'Papéis de liderança, empreendedorismo, novos começos'
+      },
+      2: {
+        planet: 'Lua 🌙',
+        talents: 'Diplomacia, intuição, cooperação, sensibilidade. Você se destaca em mediação e parcerias.',
+        abilities: 'Inteligência emocional, adaptabilidade, nutrição, expressão artística.',
+        luckyColor: 'Prata, Branco, Azul Claro',
+        luckyDay: 'Segunda, 2º, 11º, 20º, 29º',
+        luckyStone: 'Pérola, Pedra da Lua',
+        bestFor: 'Parcerias, aconselhamento, pursuits artísticos'
+      },
+      3: {
+        planet: 'Júpiter 🪐',
+        talents: 'Criatividade, comunicação, otimismo, autoexpressão. Você se destaca em inspirar e entreter.',
+        abilities: 'Falar em público, escrita, criação artística, networking social.',
+        luckyColor: 'Roxo, Amarelo, Rosa',
+        luckyDay: 'Quinta, 3º, 12º, 21º, 30º',
+        luckyStone: 'Ametista, Topázio',
+        bestFor: 'Artes criativas, ensino, comunicação'
+      },
+      4: {
+        planet: 'Rahu 🌑',
+        talents: 'Praticidade, organização, trabalho duro, confiabilidade. Você se destaca em construir fundações.',
+        abilities: 'Pensamento sistemático, atenção aos detalhes, resolução de problemas, perseverança.',
+        luckyColor: 'Verde, Marrom, Cinza',
+        luckyDay: 'Sábado, 4º, 13º, 22º, 31º',
+        luckyStone: 'Esmeralda, Jade',
+        bestFor: 'Engenharia, gerenciamento, construção'
+      },
+      5: {
+        planet: 'Mercúrio ☿️',
+        talents: 'Adaptabilidade, curiosidade, comunicação, versatilidade. Você se destaca em aprender e ensinar.',
+        abilities: 'Pensamento rápido, multitarefa, networking, vendas e promoção.',
+        luckyColor: 'Azul, Verde, Cinza Claro',
+        luckyDay: 'Quarta, 5º, 14º, 23º',
+        luckyStone: 'Água-marinha, Esmeralda',
+        bestFor: 'Vendas, marketing, viagem, tecnologia'
+      },
+      6: {
+        planet: 'Vênus 💎',
+        talents: 'Responsabilidade, nutrição, harmonia, senso artístico. Você se destaca em criar beleza e equilíbrio.',
+        abilities: 'Cura, ensino, criação artística, gerenciamento doméstico.',
+        luckyColor: 'Rosa, Rosa, Azul',
+        luckyDay: 'Sexta, 6º, 15º, 24º',
+        luckyStone: 'Quartzo Rosa, Diamante',
+        bestFor: 'Cura, artes, carreiras orientadas para a família'
+      },
+      7: {
+        planet: 'Ketu 🔮',
+        talents: 'Análise, espiritualidade, pesquisa, intuição. Você se destaca em compreensão profunda e descoberta.',
+        abilities: 'Pensamento crítico, insight espiritual, habilidades de pesquisa, resolução de problemas.',
+        luckyColor: 'Roxo, Violeta, Índigo',
+        luckyDay: 'Segunda, 7º, 16º, 25º',
+        luckyStone: 'Ametista, Safira',
+        bestFor: 'Pesquisa, espiritualidade, análise, ensino'
+      },
+      8: {
+        planet: 'Saturno 🪨',
+        talents: 'Ambição, autoridade, disciplina, acúmulo comercial. Você se destaca em alcançar sucesso material.',
+        abilities: 'Pensamento estratégico, liderança, gerenciamento financeiro, organização.',
+        luckyColor: 'Preto, Azul Escuro, Cinza Escuro',
+        luckyDay: 'Sábado, 8º, 17º, 26º',
+        luckyStone: 'Turmalina Preta, Ônix',
+        bestFor: 'Negócios, finanças, gerenciamento, liderança'
+      },
+      9: {
+        planet: 'Marte ♂️',
+        talents: 'Compaixão, humanitarismo, generosidade, idealismo. Você se destaca em ajudar outros.',
+        abilities: 'Cura, ensino, expressão artística, liderança em serviço.',
+        luckyColor: 'Vermelho, Carmesim, Bordô',
+        luckyDay: 'Terça, 9º, 18º, 27º',
+        luckyStone: 'Rubi, Pedra de Sangue',
+        bestFor: 'Trabalho humanitário, cura, ensino, artes'
+      },
+      11: {
+        planet: 'Sol + Lua ☀️🌙',
+        talents: 'Intuição, visão, inspiração, consciência espiritual. Você projeta uma presença magnética poderosa.',
+        abilities: 'Sensibilidade psíquica, pensamento visionário, cura, ensino.',
+        luckyColor: 'Prata, Ouro, Branco',
+        luckyDay: 'Domingo, Segunda, 11º, 29º',
+        luckyStone: 'Pedra da Lua, Citrino',
+        bestFor: 'Liderança espiritual, cura, ensino'
+      },
+      22: {
+        planet: 'Lua + Rahu 🌙🌑',
+        talents: 'Visão prática, mestre construtor, disciplina, capaz de grandes realizações.',
+        abilities: 'Planejamento estratégico, liderança, inovação, manifestação.',
+        luckyColor: 'Branco, Prata, Ouro',
+        luckyDay: 'Sábado, 4º, 22º, 31º',
+        luckyStone: 'Quartzo Claro, Diamante',
+        bestFor: 'Projetos em grande escala, liderança, inovação'
+      },
+      33: {
+        planet: 'Júpiter + Vênus 🪐💎',
+        talents: 'Mestre professor, curador compassivo, altruísta, espiritualmente evoluído.',
+        abilities: 'Compaixão, cura, ensino, liderança espiritual.',
+        luckyColor: 'Rosa, Roxo, Ouro',
+        luckyDay: 'Quinta, Sexta, 3º, 12º, 21º, 30º',
+        luckyStone: 'Quartzo Rosa, Ametista',
+        bestFor: 'Cura, ensino, liderança espiritual, trabalho humanitário'
+      }
+    };
+
+    function reduceNumber(num: number): number {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+      }
+      return num;
+    }
+
+    const form = document.getElementById('birthdayForm') as HTMLFormElement;
+    const resultsSection = document.getElementById('resultsSection') as HTMLElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dayInput = document.getElementById('birthDayInput') as HTMLSelectElement;
+      const day = parseInt(dayInput.value);
+
+      if (!day) return;
+
+      const birthdayNumber = reduceNumber(day);
+      const meaning = birthdayMeanings[birthdayNumber] || birthdayMeanings[9];
+
+      document.getElementById('birthdayNumber')!.textContent = String(birthdayNumber);
+      document.getElementById('rulingPlanet')!.textContent = meaning.planet;
+      document.getElementById('luckyStatus')!.textContent = birthdayNumber === 11 || birthdayNumber === 22 || birthdayNumber === 33 ? 'Número Mestre' : 'Padrão';
+      document.getElementById('naturalTalents')!.textContent = meaning.talents;
+      document.getElementById('specialAbilities')!.textContent = meaning.abilities;
+      document.getElementById('luckyColor')!.textContent = meaning.luckyColor;
+      document.getElementById('luckyDay')!.textContent = meaning.luckyDay;
+      document.getElementById('luckyStone')!.textContent = meaning.luckyStone;
+      document.getElementById('bestFor')!.textContent = meaning.bestFor;
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

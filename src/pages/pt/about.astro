@@ -1,0 +1,285 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const tools = [
+  { icon: '🔢', title: 'Número de Numerologia do Nome', desc: 'Calcule seu número de Expressão/Destino usando o mapeamento autêntico caldeu letra-número.', href: '/pt/name-analysis' },
+  { icon: '💞', title: 'Pontuação de Compatibilidade de Nome', desc: 'Meça a ressonância harmônica entre dois nomes para avaliar a compatibilidade de relacionamento.', href: '/pt/name-analysis' },
+  { icon: '🎭', title: 'Traços de Personalidade do Nome', desc: 'Descubra o arquétipo de personalidade externa que seu nome projeta para o mundo.', href: '/pt/name-analysis' },
+  { icon: '🛤️', title: 'Calculadora do Caminho de Vida', desc: 'Decodifique sua data de nascimento para revelar seu propósito de caminho de vida, oportunidades e desafios.', href: '/pt/life-path-calculator' },
+  { icon: '💫', title: 'Calculadora do Impulso da Alma', desc: 'Desvende seus desejos mais profundos e motivações ocultas através das vogais do seu nome.', href: '/pt/soul-urge-calculator' },
+  { icon: '🍀', title: 'Buscador de Números da Sorte', desc: 'Identifique os números que se alinham com sua vibração pessoal para decisões auspiciosas.', href: '/pt/lucky-number-finder' },
+  { icon: '👶', title: 'Guia de Numerologia de Nomes de Bebês', desc: 'Escolha um nome numerologicamente auspicioso para seu filho com nosso guia abrangente.', href: '/pt/articles/baby-name-meaning-finder' },
+  { icon: '⭐', title: 'Análise Astrológica de Nome', desc: 'Explore a intersecção da astrologia védica e numerologia caldeia para insights mais profundos.', href: '/pt/articles/astrological-name-analysis' },
+];
+
+const chaldeanMap = [
+  { num: 1, letters: 'A, I, J, Q, Y', planet: 'Sol ☀️',     nature: 'Liderança, individualidade, ambição, originalidade' },
+  { num: 2, letters: 'B, K, R',       planet: 'Lua 🌙',     nature: 'Sensibilidade, diplomacia, intuição, parcerias' },
+  { num: 3, letters: 'C, G, L, S',    planet: 'Júpiter 🪐',  nature: 'Criatividade, expressão, otimismo, crescimento' },
+  { num: 4, letters: 'D, M, T',       planet: 'Rahu 🌑',     nature: 'Estabilidade, disciplina, não convencionalidade, trabalho duro' },
+  { num: 5, letters: 'E, H, N, X',    planet: 'Mercúrio ☿️',  nature: 'Comunicação, adaptabilidade, viagem, liberdade' },
+  { num: 6, letters: 'U, V, W',       planet: 'Vênus 💎',     nature: 'Amor, harmonia, beleza, responsabilidade doméstica' },
+  { num: 7, letters: 'O, Z',          planet: 'Ketu 🔮',     nature: 'Espiritualidade, introspecção, mistério, sabedoria' },
+  { num: 8, letters: 'F, P',          planet: 'Saturno 🪨',    nature: 'Poder, autoridade, carma, domínio material' },
+];
+
+const team = [
+  { initials: 'P.G.', role: 'Numerólogo Principal & Criador de Conteúdo', color: 'from-purple-500 to-indigo-500', bio: 'Pesquisador e praticante de numerologia caldeia com anos de estudo em sistemas numéricos antigos, correspondências planetárias e tradições védicas.' },
+  { initials: 'A.S.', role: 'Designer UI/UX & Desenvolvedor', color: 'from-cyan-500 to-blue-500', bio: 'Desenvolvedor full-stack focado em construir ferramentas rápidas, acessíveis e com privacidade em primeiro lugar que tornam cálculos complexos sem esforço.' },
+  { initials: 'R.K.', role: 'Especialista em SEO & Marketing', color: 'from-pink-500 to-rose-500', bio: 'Profissional de marketing digital dedicado a ajudar as pessoas a descobrir o poder da numerologia através de conteúdo educacional autêntico e de alta qualidade.' },
+];
+---
+
+<Layout
+  title="Sobre Nós — Nossa Missão, Metodologia & Equipe"
+  description="Saiba sobre o Name Numerology Hub — nossa missão de tornar a antiga numerologia caldeia acessível a todos. Descubra nossa metodologia, ferramentas gratuitas e a equipe por trás da plataforma."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <!-- JSON-LD Organization -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Name Numerology Hub",
+      "url": "https://namenumerologyhub.com",
+      "description": "Uma plataforma gratuita tornando a antiga numerologia caldeia acessível a todos através de ferramentas com privacidade em primeiro lugar e do lado do cliente.",
+      "foundingDate": "2025",
+      "sameAs": []
+    }
+  })} />
+
+  <div class="relative overflow-hidden">
+    <!-- Background Glows -->
+    <div class="absolute -top-40 -z-10 left-1/2 -translate-x-1/2 transform-gpu blur-3xl sm:-top-80" aria-hidden="true">
+      <div class="aspect-[1155/678] w-[36.125rem] bg-gradient-to-tr from-purple-500 to-cyan-400 opacity-15 sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+    </div>
+
+    <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-20 pb-12 text-center">
+      <span class="inline-block themed-card text-purple-400 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
+        Nossa História
+      </span>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight themed-text mb-6">
+        Sobre o <span class="gradient-text">Name Numerology Hub</span>
+      </h1>
+      <p class="themed-text-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+        Construímos esta plataforma com um propósito — tornar a sabedoria antiga da numerologia caldeia acessível, precisa e completamente gratuita para todos ao redor do mundo.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════ STATS BAR ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {[
+          { value: '8+', label: 'Ferramentas Gratuitas', icon: '🔢' },
+          { value: '100%', label: 'Privacidade em Primeiro Lugar', icon: '🔒' },
+          { value: 'Caldeu', label: 'Sistema Autêntico', icon: '📜' },
+        ].map(({ value, label, icon }) => (
+          <div class="themed-card rounded-2xl p-6 text-center">
+            <div class="text-3xl mb-2">{icon}</div>
+            <div class="text-2xl md:text-3xl font-extrabold gradient-text">{value}</div>
+            <div class="themed-text-2 text-sm font-medium mt-1">{label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ NOSSA MISSÃO ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="themed-card rounded-2xl p-8 md:p-12">
+        <h2 class="text-2xl md:text-3xl font-bold themed-text mb-6 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-xl">🎯</span>
+          Nossa Missão
+        </h2>
+        <div class="space-y-5 themed-text-2 text-base md:text-lg leading-relaxed">
+          <p>
+            O Name Numerology Hub foi fundado na crença de que todos merecem acesso ao autoconhecimento profundo. Os antigos caldeus — os astrônomos, místicos e matemáticos da antiga Babilônia — desenvolveram um sistema de correspondência entre letras, números e energias planetárias que sobreviveu por milênios por um motivo: <strong class="themed-text">ressoa com a experiência vivida</strong>.
+          </p>
+          <p>
+            Por séculos, este conhecimento foi guardado por praticantes que cobravam taxas substanciais por cálculos básicos de nome. Acreditamos que isso deve mudar. Toda ferramenta no Name Numerology Hub é <strong class="themed-text">completamente gratuita</strong>, sem paywalls ocultos, sem inscrições obrigatórias e sem níveis de assinatura. Se você está explorando a numerologia pela primeira vez ou buscando confirmação de anos de estudo pessoal, nossas ferramentas estão aqui para você — sem strings attached.
+          </p>
+          <p>
+            Igualmente importante é sua privacidade. <strong class="themed-text">Todos os cálculos são executados inteiramente no seu navegador</strong> usando JavaScript do lado do cliente. Seu nome, data de nascimento e informações pessoais nunca são transmitidos para nossos servidores, nunca armazenados em nenhum banco de dados e nunca compartilhados com terceiros. Não rastreamos o que você digita — ponto final. Você pode verificar isso você mesmo usando nossas ferramentas com sua conexão com a internet desabilitada após o carregamento da página.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ NOSSA METODOLOGIA ═══════════════════════════ -->
+    <section class="themed-bg-2 py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold themed-text mb-4">
+            Nossa Metodologia: O Sistema <span class="gradient-text">Caldeu</span>
+          </h2>
+          <p class="themed-text-2 text-lg max-w-2xl mx-auto leading-relaxed">
+            Usamos exclusivamente o sistema de numerologia caldeu — amplamente considerado como a estrutura numerológica mais antiga e precisa existente.
+          </p>
+        </div>
+
+        <!-- Explanation -->
+        <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+          <h3 class="text-xl font-bold themed-text mb-4">Origens Babilônicas</h3>
+          <div class="space-y-4 themed-text-2 leading-relaxed">
+            <p>
+              O sistema caldeu originou-se na antiga Babilônia (Iraque moderno) há mais de 4.000 anos. Os caldeus eram renomados em todo o mundo antigo como mestres astrônomos, matemáticos e místicos. Eles observaram que as vibrações da linguagem falada carregavam energia metafísica, e mapearam essas vibrações aos corpos celestiais que reverenciavam — o Sol, a Lua e os cinco planetas visíveis mais os nós lunares Rahu e Ketu.
+            </p>
+            <p>
+              Ao contrário do sistema pitagórico (ocidental) posterior, que atribui números 1–9 sequencialmente ao alfabeto, o sistema caldeu é <strong class="themed-text">fonético</strong> — ele mapeia números para o <em>som</em> que uma letra faz, não sua posição no alfabeto. Esta é uma distinção crítica: a vibração sonora do seu nome falado é o que carrega a energia numerológica, não a ordem escrita das letras.
+            </p>
+            <p>
+              Outra característica definidora do sistema caldeu é que ele usa apenas números <strong class="themed-text">1 a 8</strong> para atribuições de letras. O número <strong class="themed-text">9 é considerado sagrado</strong> — é o número de completude e divindade, aparecendo apenas como resultado final, nunca atribuído a uma letra individual. Isso espelha a teologia babilônica antiga, onde 9 representava o mais alto alcance espiritual.
+            </p>
+          </div>
+        </div>
+
+        <!-- Chaldean Mapping Table -->
+        <div class="themed-card rounded-2xl p-6 md:p-10 mb-10">
+          <h3 class="text-xl font-bold themed-text mb-6 text-center">Mapeamento Caldeu Letra-Número & Correspondências Planetárias</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="themed-border border-b">
+                  <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Número</th>
+                  <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Letras</th>
+                  <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Planeta</th>
+                  <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider hidden sm:table-cell">Qualidades Chave</th>
+                </tr>
+              </thead>
+              <tbody>
+                {chaldeanMap.map((row, i) => (
+                  <tr class:list={['themed-border border-b last:border-b-0', i % 2 === 0 ? 'bg-purple-500/5' : '']}>
+                    <td class="py-3.5 px-4">
+                      <span class:list={[`num-badge-${row.num}`, 'inline-flex items-center justify-center w-8 h-8 rounded-lg text-white font-bold text-sm']}>
+                        {row.num}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 themed-text font-semibold tracking-wide">{row.letters}</td>
+                    <td class="py-3.5 px-4 themed-text-2">{row.planet}</td>
+                    <td class="py-3.5 px-4 themed-text-3 text-sm hidden sm:table-cell">{row.nature}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="themed-text-3 text-sm mt-6 text-center italic">
+            O número 9 (Marte ♂️) é sagrado no sistema caldeu. Aparece apenas como resultado composto — nunca atribuído diretamente a uma letra.
+          </p>
+        </div>
+
+        <!-- How We Calculate -->
+        <div class="themed-card rounded-2xl p-8 md:p-12">
+          <h3 class="text-xl font-bold themed-text mb-4">Como Calculamos Seu Número do Nome</h3>
+          <div class="space-y-4 themed-text-2 leading-relaxed">
+            <p>
+              Usando o mapeamento caldeu acima, cada letra do seu nome é convertida para seu número correspondente. Esses números são então somados. Se o total tiver dois ou mais dígitos, os dígitos são somados repetidamente até que um resultado de um único dígito (1–9) ou um Número Mestre (11, 22, 33) seja obtido. Este número final é seu <strong class="themed-text">Número Caldeu do Nome</strong>, também chamado de Número de Expressão ou Destino.
+            </p>
+            <p>
+              Por exemplo, o nome <strong class="themed-text">"SARAH"</strong> seria calculado como: S(3) + A(1) + R(2) + A(1) + H(5) = 12 → 1+2 = <strong class="themed-text">3</strong> (Júpiter — criativo, expressivo, otimista).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ O QUE OFERECEMOS ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold themed-text mb-4">
+          O Que <span class="gradient-text">Oferecemos</span>
+        </h2>
+        <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+          Um conjunto abrangente de ferramentas de numerologia gratuitas, cada uma construída com o sistema caldeu autêntico e projetada para resultados instantâneos e privados.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {tools.map((tool) => (
+          <a href={tool.href} class="themed-card rounded-2xl p-6 flex items-start gap-4 group no-underline">
+            <span class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+              {tool.icon}
+            </span>
+            <div>
+              <h3 class="themed-text font-bold text-base mb-1 group-hover:text-purple-400 transition-colors">{tool.title}</h3>
+              <p class="themed-text-3 text-sm leading-relaxed">{tool.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CONHEÇA A EQUIPE ═══════════════════════════ -->
+    <section class="themed-bg-2 py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold themed-text mb-4">
+            Conheça a <span class="gradient-text">Equipe</span>
+          </h2>
+          <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+            Uma pequena equipe apaixonada dedicada a preservar a sabedoria numerológica antiga e torná-la acessível através da tecnologia moderna.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {team.map((member) => (
+            <div class="themed-card rounded-2xl p-6 text-center">
+              <div class={`w-16 h-16 rounded-full bg-gradient-to-br ${member.color} flex items-center justify-center text-white text-xl font-bold mx-auto mb-4 shadow-lg`}>
+                {member.initials}
+              </div>
+              <h3 class="themed-text font-bold text-base mb-1">{member.initials}</h3>
+              <p class="text-purple-400 text-sm font-medium mb-3">{member.role}</p>
+              <p class="themed-text-3 text-sm leading-relaxed">{member.bio}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ PRECISÃO & AVISO LEGAL ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="themed-card rounded-2xl p-8 md:p-12">
+        <h2 class="text-2xl md:text-3xl font-bold themed-text mb-6 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-xl">⚖️</span>
+          Precisão & Aviso Legal
+        </h2>
+        <div class="space-y-5 themed-text-2 text-base md:text-lg leading-relaxed">
+          <p>
+            Usamos o <strong class="themed-text">sistema de numerologia caldeu</strong> — considerado por muitos estudiosos e praticantes como o sistema mais preciso devido às suas origens antigas, base fonética e profundas correspondências planetárias. Cada fórmula, redução e interpretação nesta plataforma foi cuidadosamente pesquisada e referenciada com literatura numerológica estabelecida.
+          </p>
+          <p>
+            <strong class="themed-text">Todos os cálculos são realizados do lado do cliente</strong> no seu navegador da web. Seus dados pessoais — nomes, datas de nascimento e qualquer outra informação que você inserir — são processados localmente no seu dispositivo. Nunca são enviados para nossos servidores, nunca armazenados em um banco de dados e nunca compartilhados com terceiros. Sua privacidade é absoluta.
+          </p>
+          <p>
+            <strong class="themed-text">Importante:</strong> A numerologia é uma prática espiritual e metafísica, não uma ciência empírica. Os insights fornecidos por nossas ferramentas destinam-se à autoexploração, reflexão pessoal e fins de entretenimento. Não devem ser usados como substituto para aconselhamento profissional em questões médicas, financeiras, legais ou psicológicas. Encorajamos você a usar insights numerológicos como uma lente entre muitas para entender a si mesmo e seus relacionamentos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ CTA INFERIOR ═══════════════════════════ -->
+    <section class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pb-24">
+      <div class="relative rounded-2xl p-[2px] bg-gradient-to-r from-purple-500 via-cyan-400 to-purple-500">
+        <div class="themed-card rounded-[14px] p-8 md:p-12 text-center" style="border: none;">
+          <h2 class="text-2xl md:text-3xl font-bold themed-text mb-3">
+            Pronto para <span class="gradient-text">Explorar?</span>
+          </h2>
+          <p class="themed-text-2 text-lg mb-8 max-w-lg mx-auto">
+            Descubra as vibrações ocultas no seu nome com nossas ferramentas gratuitas e instantâneas de numerologia caldeia. Sem cadastro necessário.
+          </p>
+          <a
+            href="/pt/name-analysis"
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-cyan-500 text-white px-8 py-3.5 rounded-full font-semibold text-base hover:shadow-lg hover:shadow-purple-500/25 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            Analisar Meu Nome
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>

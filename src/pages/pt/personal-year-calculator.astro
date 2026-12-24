@@ -1,0 +1,381 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HubDirectory from '../../components/HubDirectory.astro';
+
+const faqs = [
+  {
+    question: "O que é um Número de Ano Pessoal na numerologia?",
+    answer: "O Número de Ano Pessoal revela a energia e temas que você experimentará em um ano calendário específico. Ele cicla de 1 a 9 ao longo de um período de 9 anos, cada ano trazendo diferentes oportunidades, desafios e lições. Entender seu Ano Pessoal ajuda você a planejar decisões importantes e navegar pelos ciclos da vida."
+  },
+  {
+    question: "Como calculo meu Número de Ano Pessoal?",
+    answer: "Some seu dia de nascimento e mês de nascimento, depois adicione o ano calendário atual. Reduza o total a um único dígito (ou mantenha como 11, 22, 33). Por exemplo, se nascido em 15 de março (3+15=18) e ano atual é 2024: 18+2024=2042 → 2+0+4+2=8. Seu Ano Pessoal para 2024 seria 8."
+  },
+  {
+    question: "O que cada Ano Pessoal significa?",
+    answer: "Ano 1: Novos começos e inícios frescos. Ano 2: Paciência, parcerias e cooperação. Ano 3: Criatividade e autoexpressão. Ano 4: Trabalho duro e construção de fundações. Ano 5: Mudança e liberdade. Ano 6: Responsabilidade e casa/família. Ano 7: Reflexão e espiritualidade. Ano 8: Conquista e poder. Ano 9: Conclusão e liberação."
+  },
+  {
+    question: "Quando começa meu ciclo de Ano Pessoal?",
+    answer: "Seu ciclo de Ano Pessoal geralmente começa em torno do seu aniversário a cada ano. A energia do novo Ano Pessoal começa a se construir alguns meses antes do seu aniversário e se torna totalmente ativada em ou perto da data do seu aniversário."
+  }
+];
+---
+
+<Layout
+  title="Calculadora de Ano Pessoal | Previsão de Numerologia Anual"
+  description="✨ Calcule seu Número de Ano Pessoal para qualquer ano. Descubra a energia, temas e oportunidades que o aguardam no ano vindouro. 100% gratuito."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href="https://namenumerologyhub.com/personal-year-calculator" />
+    <link rel="alternate" hreflang="pt-BR" href="https://namenumerologyhub.com/pt/personal-year-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://namenumerologyhub.com/personal-year-calculator" />
+  </Fragment>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Ano Pessoal",
+    "url": "https://namenumerologyhub.com/pt/personal-year-calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "description": "Calcule seu Número de Ano Pessoal para qualquer ano calendário. Descubra a energia e temas do seu ano à frente.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="mb-10 text-center no-print">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4 bg-violet-500/10 text-violet-400 border border-violet-500/20">
+        Ferramenta de Previsão Anual
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight themed-text mb-4">
+        Calculadora de Ano <span class="gradient-text">Pessoal</span>
+      </h1>
+      <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+        Calcule seu Número de Ano Pessoal para qualquer ano. Descubra a energia, temas e oportunidades que o aguardam no ano vindouro.
+      </p>
+    </div>
+
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10 no-print border border-violet-500/20 bg-zinc-900/60 shadow-xl">
+      <form id="personalYearForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="birthMonth" class="block text-sm font-semibold themed-text mb-2">
+              Mês de Nascimento <span class="text-red-400">*</span>
+            </label>
+            <select
+              id="birthMonth"
+              required
+              class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-violet-500"
+            >
+              <option value="">Selecione mês</option>
+              <option value="1">Janeiro (1)</option>
+              <option value="2">Fevereiro (2)</option>
+              <option value="3">Março (3)</option>
+              <option value="4">Abril (4)</option>
+              <option value="5">Maio (5)</option>
+              <option value="6">Junho (6)</option>
+              <option value="7">Julho (7)</option>
+              <option value="8">Agosto (8)</option>
+              <option value="9">Setembro (9)</option>
+              <option value="10">Outubro (10)</option>
+              <option value="11">Novembro (11)</option>
+              <option value="12">Dezembro (12)</option>
+            </select>
+          </div>
+          <div>
+            <label for="birthDay" class="block text-sm font-semibold themed-text mb-2">
+              Dia de Nascimento <span class="text-red-400">*</span>
+            </label>
+            <select
+              id="birthDay"
+              required
+              class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-violet-500"
+            >
+              <option value="">Selecione dia (1-31)</option>
+              {Array.from({ length: 31 }, (_, i) => (
+                <option value={i + 1}>{i + 1}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="targetYear" class="block text-sm font-semibold themed-text mb-2">
+            Ano Alvo <span class="text-red-400">*</span>
+          </label>
+          <select
+            id="targetYear"
+            required
+            class="themed-input w-full rounded-xl px-4 py-3.5 text-base focus:ring-2 focus:ring-violet-500"
+          >
+            <option value="">Selecione ano</option>
+            {Array.from({ length: 10 }, (_, i) => {
+              const year = new Date().getFullYear() + i;
+              return <option value={year}>{year}</option>;
+            })}
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-base font-bold px-6 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/25 hover:-translate-y-0.5"
+        >
+          Calcular Ano Pessoal 📅
+        </button>
+      </form>
+    </div>
+
+    <div id="resultsSection" class="hidden print:block">
+      <div class="themed-card rounded-2xl p-6 md:p-10 border border-violet-500/30 bg-zinc-900/80">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold themed-text">Sua Previsão de Ano Pessoal</h2>
+          <button id="printBtn" class="no-print text-sm themed-text-2 hover:themed-text flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Imprimir
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center p-4 rounded-xl bg-violet-500/10 border border-violet-500/20">
+            <div class="text-4xl font-black gradient-text mb-2" id="personalYearNumber">-</div>
+            <div class="text-sm themed-text-2 font-medium">Ano Pessoal</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="yearTheme">-</div>
+            <div class="text-sm themed-text-2 font-medium">Tema do Ano</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="cyclePosition">-</div>
+            <div class="text-sm themed-text-2 font-medium">Posição no Ciclo</div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Energia e Temas do Ano</h3>
+          <p class="themed-text-2 leading-relaxed" id="yearEnergy">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Melhor Para</h3>
+          <p class="themed-text-2 leading-relaxed" id="bestFor">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Desafios a Observar</h3>
+          <p class="themed-text-2 leading-relaxed" id="challenges">-</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
+            <h3 class="text-sm font-bold themed-text mb-2">Meses da Sorte</h3>
+            <div class="text-sm themed-text-2" id="luckyMonths">-</div>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
+            <h3 class="text-sm font-bold themed-text mb-2">Conselho</h3>
+            <div class="text-sm themed-text-2" id="advice">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <HubDirectory isPt={true} currentPath="/pt/personal-year-calculator" />
+
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Perguntas Frequentes</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const personalYearMeanings: Record<number, { theme: string, energy: string, bestFor: string, challenges: string, luckyMonths: string, advice: string }> = {
+      1: {
+        theme: 'Novos Começos',
+        energy: 'Um ano de novos começos, novas iniciativas e plantar sementes para o futuro. A energia é alta para iniciar novos projetos, mas paciência é necessária pois os resultados podem não ser imediatos.',
+        bestFor: 'Iniciar novos empreendimentos, lançar projetos, autoaperfeiçoamento, tomar iniciativa.',
+        challenges: 'Impaciência por resultados, energia dispersa, iniciar muitas coisas ao mesmo tempo.',
+        luckyMonths: 'Janeiro, Outubro',
+        advice: 'Foque em um objetivo principal. Este é seu ano para plantar sementes que crescerão ao longo do próximo ciclo de 9 anos.'
+      },
+      2: {
+        theme: 'Paciência & Parceria',
+        energy: 'Um ano de cooperação, relacionamentos e progresso lento mas constante. A energia muda de ação externa para reflexão interna e construção de parcerias.',
+        bestFor: 'Construir relacionamentos, parcerias, diplomacia, paciência, planejamento detalhado.',
+        challenges: 'Atrasos, sentir-se preso, frustração com progresso lento.',
+        luckyMonths: 'Fevereiro, Novembro',
+        advice: 'Seja paciente. Este é um ano para nutrir o que você começou no ano passado, não para apressar à frente.'
+      },
+      3: {
+        theme: 'Criatividade & Expressão',
+        energy: 'Um ano de criatividade, autoexpressão e atividade social. A energia é leve, divertida e favorável para comunicação e pursuits artísticos.',
+        bestFor: 'Projetos criativos, networking social, autoexpressão, viagem, aprender novas habilidades.',
+        challenges: 'Energia dispersa, excessos, falta de foco.',
+        luckyMonths: 'Março, Dezembro',
+        advice: 'Expresse-se livremente mas mantenha alguma disciplina. Aproveite a energia social mas não perca de vista os objetivos.'
+      },
+      4: {
+        theme: 'Trabalho Duro & Fundação',
+        energy: 'Um ano de disciplina, trabalho duro e construção de fundações sólidas. A energia é séria e focada em assuntos práticos e planejamento de longo prazo.',
+        bestFor: 'Construir fundações, organizar, disciplina, avanço de carreira, planejamento financeiro.',
+        challenges: 'Excesso de trabalho, rigidez, sentir-se restrito.',
+        luckyMonths: 'Abril, Janeiro (próximo ciclo)',
+        advice: 'Mantenha-se disciplinado. O trabalho duro que você faz este ano pagará nos anos 8 e 9.'
+      },
+      5: {
+        theme: 'Mudança & Liberdade',
+        energy: 'Um ano de mudança, liberdade e oportunidades inesperadas. A energia é dinâmica e imprevisível — espere o inesperado.',
+        bestFor: 'Viagem, mudança, novas experiências, flexibilidade, abraçar oportunidades.',
+        challenges: 'Instabilidade, decisões impulsivas, falta de compromisso.',
+        luckyMonths: 'Maio, Fevereiro (próximo ciclo)',
+        advice: 'Mantenha-se flexível. Abraçe a mudança mas evite decisões impulsivas. Este é um ano para explorar e expandir.'
+      },
+      6: {
+        theme: 'Responsabilidade & Casa',
+        energy: 'Um ano de responsabilidade, família, casa e relacionamentos. A energia é nutridora e focada em assuntos domésticos e conexões emocionais.',
+        bestFor: 'Família, melhoria da casa, relacionamentos, responsabilidade, cura.',
+        challenges: 'Excesso de responsabilidade, negligenciar a si mesmo, conflitos familiares.',
+        luckyMonths: 'Junho, Março (próximo ciclo)',
+        advice: 'Equilibre responsabilidade com autocuidado. Foque em criar harmonia em casa e relacionamentos.'
+      },
+      7: {
+        theme: 'Reflexão & Espiritualidade',
+        energy: 'Um ano de introspecção, espiritualidade e crescimento interno. A energia vira para dentro — um tempo para reflexão, estudo e desenvolvimento espiritual.',
+        bestFor: 'Crescimento espiritual, educação, introspecção, pesquisa, solidão.',
+        challenges: 'Isolamento, excesso de pensamento, falta de progresso externo.',
+        luckyMonths: 'Julho, Abril (próximo ciclo)',
+        advice: 'Abraçe a solidão. Este é um ano para trabalho interno que preparará você para a ação externa do ano 8.'
+      },
+      8: {
+        theme: 'Conquista & Poder',
+        energy: 'Um ano de conquista, poder e sucesso material. A energia é forte para avanço de carreira, assuntos financeiros e alcançar metas.',
+        bestFor: 'Avanço de carreira, assuntos financeiros, conquista, liderança, negócios.',
+        challenges: 'Lutas de poder, materialismo, excesso de trabalho.',
+        luckyMonths: 'Agosto, Maio (próximo ciclo)',
+        advice: 'Foque em carreira e metas financeiras. O trabalho duro dos anos anteriores agora pode pagar.'
+      },
+      9: {
+        theme: 'Conclusão & Liberação',
+        energy: 'Um ano de conclusão, finais e liberação. A energia é sobre deixar ir o que não serve mais para fazer espaço para novos começos.',
+        bestFor: 'Conclusão, finais, liberação, perdão, limpar bagunça.',
+        challenges: 'Dificuldade em deixar ir, finais, transições.',
+        luckyMonths: 'Setembro, Junho (próximo ciclo)',
+        advice: 'Libere o que não serve mais. Este ano limpa o caminho para o novo começo do ano 1.'
+      },
+      11: {
+        theme: 'Despertar Espiritual',
+        energy: 'Um Ano Mestre de despertar espiritual, intuição e sensibilidade elevada. A energia é poderosa para crescimento espiritual e inspiração.',
+        bestFor: 'Crescimento espiritual, intuição, inspiração, ensino, cura.',
+        challenges: 'Sensibilidade avassaladora, confusão espiritual, expectativas altas.',
+        luckyMonths: 'Novembro, Fevereiro (próximo ciclo)',
+        advice: 'Confie em sua intuição. Este é um ano poderoso para desenvolvimento espiritual e inspirar outros.'
+      },
+      22: {
+        theme: 'Ano do Mestre Construtor',
+        energy: 'Um Ano Mestre de visão prática e conquistas em grande escala. A energia é poderosa para transformar grandes sonhos em realidade.',
+        bestFor: 'Projetos em grande escala, liderança, inovação, manifestação.',
+        challenges: 'Responsabilidade avassaladora, perfeccionismo, burnout.',
+        luckyMonths: 'Novembro (vibração 22), Abril (próximo ciclo)',
+        advice: 'Pense grande mas mantenha-se prático. Este é um ano para alcançar coisas extraordinárias com esforço disciplinado.'
+      },
+      33: {
+        theme: 'Ano do Mestre Professor',
+        energy: 'Um Ano Mestre de compaixão, cura e serviço altruísta. A energia é poderosa para elevar a humanidade e ensino espiritual.',
+        bestFor: 'Cura, ensino, trabalho humanitário, liderança espiritual.',
+        challenges: 'Autossacrifício, sobrecarga emocional, expectativas altas.',
+        luckyMonths: 'Março (33=3+3=6), Junho (próximo ciclo)',
+        advice: 'Foque em serviço. Este é um ano para incorporar amor e compaixão em tudo que você faz.'
+      }
+    };
+
+    function reduceNumber(num: number): number {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+      }
+      return num;
+    }
+
+    const form = document.getElementById('personalYearForm') as HTMLFormElement;
+    const resultsSection = document.getElementById('resultsSection') as HTMLElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const monthInput = document.getElementById('birthMonth') as HTMLSelectElement;
+      const dayInput = document.getElementById('birthDay') as HTMLSelectElement;
+      const yearInput = document.getElementById('targetYear') as HTMLSelectElement;
+
+      const month = parseInt(monthInput.value);
+      const day = parseInt(dayInput.value);
+      const year = parseInt(yearInput.value);
+
+      if (!month || !day || !year) return;
+
+      const birthSum = month + day;
+      const total = birthSum + year;
+      const personalYear = reduceNumber(total);
+      const meaning = personalYearMeanings[personalYear] || personalYearMeanings[9];
+
+      document.getElementById('personalYearNumber')!.textContent = String(personalYear);
+      document.getElementById('yearTheme')!.textContent = meaning.theme;
+      document.getElementById('cyclePosition')!.textContent = `Ano ${personalYear} de ciclo de 9 anos`;
+      document.getElementById('yearEnergy')!.textContent = meaning.energy;
+      document.getElementById('bestFor')!.textContent = meaning.bestFor;
+      document.getElementById('challenges')!.textContent = meaning.challenges;
+      document.getElementById('luckyMonths')!.textContent = meaning.luckyMonths;
+      document.getElementById('advice')!.textContent = meaning.advice;
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

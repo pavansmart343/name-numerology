@@ -1,0 +1,359 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HubDirectory from '../components/HubDirectory.astro';
+
+const faqs = [
+  {
+    question: "What is a Birthday Number in numerology?",
+    answer: "The Birthday Number is derived from the day of the month you were born (1-31). It reveals your natural talents, abilities, and the special gifts you bring to the world. Unlike the Life Path Number which considers your full birth date, the Birthday Number focuses specifically on the day you were born and represents one of your core lucky numbers."
+  },
+  {
+    question: "How do I calculate my Birthday Number?",
+    answer: "Simply take the day of the month you were born and reduce it to a single digit (or keep it as 11, 22, or 33 if applicable). For example, if you were born on the 15th, your Birthday Number is 1+5=6. If born on the 29th, it's 2+9=11 (a Master Number). If born on the 5th, your Birthday Number is simply 5."
+  },
+  {
+    question: "What's the difference between Birthday Number and Life Path Number?",
+    answer: "The Life Path Number uses your full birth date (month, day, year) and represents your life's overall journey and purpose. The Birthday Number uses only the day of birth and represents your natural talents and special abilities. Both are important, but the Birthday Number is more focused on your innate gifts."
+  },
+  {
+    question: "Is my Birthday Number a lucky number for me?",
+    answer: "Yes! Your Birthday Number is considered one of your most personal lucky numbers. It's the vibration you were born with and can be used when making important decisions, choosing dates for events, or even in games of chance. Many people consider it their primary lucky number."
+  }
+];
+---
+
+<Layout
+  title="Birthday Number Calculator | Lucky Day Number"
+  description="✨ Calculate your Birthday Number from your day of birth. Discover your natural talents, special abilities, and one of your core lucky numbers. 100% free."
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href="https://namenumerologyhub.com/birthday-calculator" />
+    <link rel="alternate" hreflang="pt-BR" href="https://namenumerologyhub.com/pt/birthday-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://namenumerologyhub.com/birthday-calculator" />
+  </Fragment>
+
+  <!-- JSON-LD WebApplication -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Birthday Number Calculator",
+    "url": "https://namenumerologyhub.com/birthday-calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate your Birthday Number from your day of birth. Discover your natural talents and special abilities.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  })} />
+
+  <!-- JSON-LD FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <!-- Header -->
+    <div class="mb-10 text-center no-print">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4 bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        Lucky Day Tool
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight themed-text mb-4">
+        Birthday <span class="gradient-text">Number Calculator</span>
+      </h1>
+      <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+        Calculate your Birthday Number from the day you were born. Discover your natural talents, special abilities, and one of your core lucky numbers.
+      </p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10 no-print border border-amber-500/20 bg-zinc-900/60 shadow-xl">
+      <form id="birthdayForm" class="space-y-6">
+        <div>
+          <label for="birthDayInput" class="block text-sm font-semibold themed-text mb-2">
+            Select Your Birth Day <span class="text-red-400">*</span>
+          </label>
+          <select
+            id="birthDayInput"
+            required
+            class="themed-input w-full rounded-xl px-4 py-3.5 text-base md:text-lg focus:ring-2 focus:ring-amber-500"
+          >
+            <option value="">Select day (1-31)</option>
+            {Array.from({ length: 31 }, (_, i) => (
+              <option value={i + 1}>{i + 1}</option>
+            ))}
+          </select>
+          <p class="mt-2 text-xs text-zinc-500">Uses only the day of birth (not month or year)</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white text-base font-bold px-6 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-amber-500/25 hover:-translate-y-0.5"
+        >
+          Calculate Birthday Number 🎂
+        </button>
+      </form>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="hidden print:block">
+      <div class="themed-card rounded-2xl p-6 md:p-10 border border-amber-500/30 bg-zinc-900/80">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold themed-text">Your Birthday Analysis</h2>
+          <button id="printBtn" class="no-print text-sm themed-text-2 hover:themed-text flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+            <div class="text-4xl font-black gradient-text mb-2" id="birthdayNumber">-</div>
+            <div class="text-sm themed-text-2 font-medium">Birthday Number</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="rulingPlanet">-</div>
+            <div class="text-sm themed-text-2 font-medium">Ruling Planet</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-green-500/10 border border-green-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="luckyStatus">-</div>
+            <div class="text-sm themed-text-2 font-medium">Lucky Status</div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Natural Talents</h3>
+          <p class="themed-text-2 leading-relaxed" id="naturalTalents">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Special Abilities</h3>
+          <p class="themed-text-2 leading-relaxed" id="specialAbilities">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Lucky Elements</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="luckyElements">
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Lucky Color</div>
+              <div class="text-sm themed-text font-medium" id="luckyColor">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Lucky Day</div>
+              <div class="text-sm themed-text font-medium" id="luckyDay">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Lucky Stone</div>
+              <div class="text-sm themed-text font-medium" id="luckyStone">-</div>
+            </div>
+            <div class="p-3 rounded-lg bg-zinc-800/50 border border-zinc-700">
+              <div class="text-xs text-zinc-500 mb-1">Best For</div>
+              <div class="text-sm themed-text font-medium" id="bestFor">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hub Directory -->
+    <HubDirectory isPt={false} currentPath="/birthday-calculator" />
+
+    <!-- FAQ Section -->
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const birthdayMeanings: Record<number, { planet: string, talents: string, abilities: string, luckyColor: string, luckyDay: string, luckyStone: string, bestFor: string }> = {
+      1: {
+        planet: 'Sun ☀️',
+        talents: 'Natural leadership, independence, innovation, pioneering spirit. You excel at starting new ventures.',
+        abilities: 'Self-motivation, determination, original thinking, ability to inspire others.',
+        luckyColor: 'Gold, Orange, Red',
+        luckyDay: 'Sunday, 1st, 10th, 19th, 28th',
+        luckyStone: 'Ruby, Garnet',
+        bestFor: 'Leadership roles, entrepreneurship, new beginnings'
+      },
+      2: {
+        planet: 'Moon 🌙',
+        talents: 'Diplomacy, intuition, cooperation, sensitivity. You excel at mediation and partnership.',
+        abilities: 'Emotional intelligence, adaptability, nurturing, artistic expression.',
+        luckyColor: 'Silver, White, Light Blue',
+        luckyDay: 'Monday, 2nd, 11th, 20th, 29th',
+        luckyStone: 'Pearl, Moonstone',
+        bestFor: 'Partnerships, counseling, artistic pursuits'
+      },
+      3: {
+        planet: 'Jupiter 🪐',
+        talents: 'Creativity, communication, optimism, self-expression. You excel at inspiring and entertaining.',
+        abilities: 'Public speaking, writing, artistic creation, social networking.',
+        luckyColor: 'Purple, Yellow, Pink',
+        luckyDay: 'Thursday, 3rd, 12th, 21st, 30th',
+        luckyStone: 'Amethyst, Topaz',
+        bestFor: 'Creative arts, teaching, communication'
+      },
+      4: {
+        planet: 'Rahu 🌑',
+        talents: 'Practicality, organization, hard work, reliability. You excel at building foundations.',
+        abilities: 'Systematic thinking, attention to detail, problem-solving, perseverance.',
+        luckyColor: 'Green, Brown, Grey',
+        luckyDay: 'Saturday, 4th, 13th, 22nd, 31st',
+        luckyStone: 'Emerald, Jade',
+        bestFor: 'Engineering, management, construction'
+      },
+      5: {
+        planet: 'Mercury ☿️',
+        talents: 'Adaptability, curiosity, communication, versatility. You excel at learning and teaching.',
+        abilities: 'Quick thinking, multitasking, networking, sales and promotion.',
+        luckyColor: 'Blue, Green, Light Grey',
+        luckyDay: 'Wednesday, 5th, 14th, 23rd',
+        luckyStone: 'Aquamarine, Emerald',
+        bestFor: 'Sales, marketing, travel, technology'
+      },
+      6: {
+        planet: 'Venus 💎',
+        talents: 'Responsibility, nurturing, harmony, artistic sense. You excel at creating beauty and balance.',
+        abilities: 'Healing, teaching, artistic creation, domestic management.',
+        luckyColor: 'Pink, Rose, Blue',
+        luckyDay: 'Friday, 6th, 15th, 24th',
+        luckyStone: 'Rose Quartz, Diamond',
+        bestFor: 'Healing, arts, family-oriented careers'
+      },
+      7: {
+        planet: 'Ketu 🔮',
+        talents: 'Analysis, spirituality, research, intuition. You excel at deep understanding and discovery.',
+        abilities: 'Critical thinking, spiritual insight, research skills, problem-solving.',
+        luckyColor: 'Purple, Violet, Indigo',
+        luckyDay: 'Monday, 7th, 16th, 25th',
+        luckyStone: 'Amethyst, Sapphire',
+        bestFor: 'Research, spirituality, analysis, teaching'
+      },
+      8: {
+        planet: 'Saturn 🪨',
+        talents: 'Ambition, authority, discipline, business acumen. You excel at achieving material success.',
+        abilities: 'Strategic thinking, leadership, financial management, organization.',
+        luckyColor: 'Black, Dark Blue, Dark Grey',
+        luckyDay: 'Saturday, 8th, 17th, 26th',
+        luckyStone: 'Black Tourmaline, Onyx',
+        bestFor: 'Business, finance, management, leadership'
+      },
+      9: {
+        planet: 'Mars ♂️',
+        talents: 'Compassion, humanitarianism, creativity, wisdom. You excel at helping others.',
+        abilities: 'Healing, teaching, artistic expression, leadership in service.',
+        luckyColor: 'Red, Crimson, Maroon',
+        luckyDay: 'Tuesday, 9th, 18th, 27th',
+        luckyStone: 'Ruby, Bloodstone',
+        bestFor: 'Humanitarian work, healing, teaching, arts'
+      },
+      11: {
+        planet: 'Sun + Moon ☀️🌙',
+        talents: 'Intuition, vision, inspiration, spiritual leadership. You excel at guiding others.',
+        abilities: 'Psychic sensitivity, visionary thinking, healing, teaching.',
+        luckyColor: 'Silver, Gold, White',
+        luckyDay: 'Sunday, Monday, 11th, 29th',
+        luckyStone: 'Moonstone, Citrine',
+        bestFor: 'Spiritual leadership, healing, teaching'
+      },
+      22: {
+        planet: 'Moon + Rahu 🌙🌑',
+        talents: 'Practical vision, master building, large-scale achievement. You excel at turning dreams into reality.',
+        abilities: 'Strategic planning, leadership, innovation, manifestation.',
+        luckyColor: 'White, Silver, Gold',
+        luckyDay: 'Saturday, 4th, 22nd, 31st',
+        luckyStone: 'Clear Quartz, Diamond',
+        bestFor: 'Large-scale projects, leadership, innovation'
+      },
+      33: {
+        planet: 'Jupiter + Venus 🪐💎',
+        talents: 'Master teaching, healing, selfless service, spiritual mastery. You excel at uplifting humanity.',
+        abilities: 'Compassion, healing, teaching, spiritual leadership.',
+        luckyColor: 'Pink, Purple, Gold',
+        luckyDay: 'Thursday, Friday, 3rd, 12th, 21st, 30th',
+        luckyStone: 'Rose Quartz, Amethyst',
+        bestFor 'Healing, teaching, spiritual leadership, humanitarian work'
+      }
+    };
+
+    function reduceNumber(num: number): number {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+      }
+      return num;
+    }
+
+    const form = document.getElementById('birthdayForm') as HTMLFormElement;
+    const resultsSection = document.getElementById('resultsSection') as HTMLElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dayInput = document.getElementById('birthDayInput') as HTMLSelectElement;
+      const day = parseInt(dayInput.value);
+
+      if (!day) return;
+
+      const birthdayNumber = reduceNumber(day);
+      const meaning = birthdayMeanings[birthdayNumber] || birthdayMeanings[9];
+
+      document.getElementById('birthdayNumber')!.textContent = String(birthdayNumber);
+      document.getElementById('rulingPlanet')!.textContent = meaning.planet;
+      document.getElementById('luckyStatus')!.textContent = birthdayNumber === 11 || birthdayNumber === 22 || birthdayNumber === 33 ? 'Master Number' : 'Standard';
+      document.getElementById('naturalTalents')!.textContent = meaning.talents;
+      document.getElementById('specialAbilities')!.textContent = meaning.abilities;
+      document.getElementById('luckyColor')!.textContent = meaning.luckyColor;
+      document.getElementById('luckyDay')!.textContent = meaning.luckyDay;
+      document.getElementById('luckyStone')!.textContent = meaning.luckyStone;
+      document.getElementById('bestFor')!.textContent = meaning.bestFor;
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Print button
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const faqs = [
+  {
+    question: "O que é numerologia de nome?",
+    answer: "A numerologia de nome é a prática antiga de decodificar as vibrações ocultas e significados por trás das letras do seu nome convertendo-as em números. Cada letra carrega um valor numérico específico, e somando esses valores e reduzindo-os a um único dígito (ou Número Mestre), você pode descobrir insights sobre sua personalidade, destino e propósito de vida. Este sistema tem raízes que remontam a milhares de anos aos caldeus da antiga Babilônia, que primeiro mapearam a relação entre som, letras e energia cósmica. Hoje, a numerologia de nome continua sendo uma das ferramentas mais populares para autodescoberta e orientação espiritual."
+  },
+  {
+    question: "Como calculo meu número de numerologia de nome?",
+    answer: "Para calcular seu número de numerologia de nome usando o sistema caldeu, atribua a cada letra do seu nome um valor específico (por exemplo, A=1, B=2, C=3, D=4, E=5, F=8, G=3, H=5, I=1, e assim por diante). Some todos os valores das letras, depois continue reduzindo a soma somando seus dígitos individuais até chegar a um único dígito entre 1 e 9 (ou um Número Mestre como 11, 22 ou 33). Por exemplo, o nome 'João' seria J(1) + O(7) + Ã(1) + O(7) = 16, depois 1+6 = 7. Você pode usar nossa ferramenta gratuita Name Hub neste site para obter um cálculo instantâneo e preciso sem fazer nenhuma matemática manual."
+  },
+  {
+    question: "Qual é a diferença entre numerologia caldeia e pitagórica?",
+    answer: "A numerologia caldeia originou-se na antiga Babilônia e atribui valores de letras de 1 a 8, considerando o número 9 sagrado e não atribuído a nenhuma letra. A numerologia pitagórica (ou ocidental), atribuída ao filósofo grego Pitágoras, atribui valores 1 a 9 sequencialmente através do alfabeto, tornando-a mais simples mas talvez menos matizada. A maioria dos numerologistas sérios considera o sistema caldeu como o método mais antigo e preciso porque é baseado na vibração fonética de cada letra em vez de sua posição alfabética. No Name Numerology Hub, usamos o sistema caldeu para todos os nossos cálculos para garantir as leituras mais precisas."
+  },
+  {
+    question: "O que é um número do Caminho de Vida?",
+    answer: "Seu número do Caminho de Vida é um dos números mais significativos em seu perfil numerológico, derivado inteiramente da sua data de nascimento. Para calculá-lo, reduza o mês, dia e ano do seu nascimento a dígitos únicos, depois some-os e reduza novamente até chegar a um único dígito ou Número Mestre. Este número revela o propósito geral de sua vida, os talentos naturais com os quais você nasceu, as oportunidades que tem mais probabilidade de encontrar e os desafios centrais que enfrentará. Pense nisso como um mapa para toda a sua jornada de vida — não dita seu destino, mas ilumina o caminho que você está naturalmente inclinado a seguir."
+  },
+  {
+    question: "O que é um número do Impulso da Alma?",
+    answer: "O número do Impulso da Alma, também conhecido como número do Desejo do Coração, é calculado usando apenas as vogais do seu nome completo. Ele revela seus desejos mais profundos, suas motivações mais ocultas e as coisas que você verdadeiramente valoriza em seu núcleo — mesmo que não esteja conscientemente ciente delas. Enquanto seu número de Expressão (derivado de todas as letras) mostra o que o mundo vê, seu número do Impulso da Alma mostra o que o impulsiona de dentro. Entender este número pode trazer clareza sobre por que você toma certas decisões, que tipo de relacionamentos o satisfazem e o que você precisa para se sentir verdadeiramente realizado na vida."
+  },
+  {
+    question: "O que é compatibilidade de nome em numerologia?",
+    answer: "A compatibilidade de nome em numerologia compara os Números de Expressão (números de numerologia de nome) de dois indivíduos para avaliar como suas energias interagem harmoniosamente. Certas combinações de números naturalmente se complementam — por exemplo, 1 e 5 compartilham uma energia dinâmica e aventureira, enquanto 2 e 6 criam um vínculo nutridor e harmonioso. Outras combinações podem indicar fricção ou desafio, o que não é necessariamente negativo mas requer consciência. Nossa ferramenta Name Hub calcula uma pontuação de compatibilidade detalhada para quaisquer dois nomes, tornando-a útil para parceiros românticos, associados de negócios ou até mesmo para escolher um nome de bebê que harmonize com a família."
+  },
+  {
+    question: "Qual número de nome é o mais sortudo?",
+    answer: "Em numerologia, não há um único número universalmente 'mais sortudo' — cada número de 1 a 9 carrega suas próprias forças únicas, desafios e áreas de fortuna. Dito isso, os números 1, 3, 6 e 9 são frequentemente considerados particularmente favoráveis: 1 para liderança e novos começos, 3 para criatividade e alegria, 6 para amor e harmonia, e 9 para sabedoria e humanitarismo. Os Números Mestres 11, 22 e 33 carregam potencial extraordinário mas também vêm com desafios aumentados. O número verdadeiramente 'mais sortudo' para você é aquele que se alinha mais harmoniosamente com seu número do Caminho de Vida e mapa de nascimento geral."
+  },
+  {
+    question: "Posso mudar minha sorte mudando meu nome?",
+    answer: "A correção de nome — alterar ligeiramente a grafia do seu nome para alcançar um número de numerologia mais favorável — é uma técnica amplamente praticada em muitas culturas, particularmente na Índia e Ásia Oriental. Muitas pessoas relatam experimentar mudanças positivas em sua carreira, relacionamentos e bem-estar geral após adotar um nome corrigido numerologicamente. No entanto, para que a nova vibração tenha efeito, o nome corrigido deve ser usado consistentemente em sua vida diária — em documentos, apresentações, assinaturas de email e interações sociais. É sempre aconselhável consultar um numerologista experiente antes de fazer qualquer alteração para garantir que o novo número realmente se alinhe com seu mapa de nascimento."
+  },
+  {
+    question: "O que é uma análise astrológica de nome?",
+    answer: "A análise astrológica de nome é uma técnica poderosa que combina a numerologia caldeia com a astrologia védica para entender como a vibração numérica do seu nome se alinha com seus planetas regentes e signo do zodíaco. Cada número de numerologia de 1 a 9 é governado por um planeta específico — por exemplo, 1 corresponde ao Sol, 2 à Lua, 3 a Júpiter e 8 a Saturno. Quando seu número de nome ressoa com sua energia planetária dominante (determinada pela sua data de nascimento e mapa astrológico), é considerado altamente auspicioso e pode amplificar traços positivos. Esta abordagem interdisciplinar oferece um dos níveis mais profundos de análise de nome disponíveis."
+  },
+  {
+    question: "Como encontro o melhor nome para meu bebê usando numerologia?",
+    answer: "Encontrar o nome perfeito para o bebê com numerologia envolve vários passos pensativos. Primeiro, calcule os números dos nomes para seus nomes pré-selecionados usando uma calculadora de numerologia caldeia e compare como os traços de cada número se alinham com suas esperanças para seu filho. Segundo, verifique a compatibilidade entre o número do nome potencial do bebê e os números do Caminho de Vida de ambos os pais para garantir harmonia familiar. Terceiro, se a data de nascimento do bebê for conhecida, favoreça nomes cujo número se alinhe com o próprio Caminho de Vida do bebê para ressonância máxima. Nomes com números altamente harmoniosos como 1, 3, 6 ou 9, ou Números Mestres poderosos como 11 e 22, são frequentemente considerados pontos de partida especialmente auspiciosos."
+  },
+  {
+    question: "O que são Números Mestres (11, 22, 33) em numerologia?",
+    answer: "Números Mestres — 11, 22 e 33 — são números especiais de dois dígitos que não são reduzidos a um único dígito durante cálculos de numerologia porque carregam uma vibração intensificada e superior. O número 11 é conhecido como o 'Mestre Intuitivo', associado a insight espiritual, sensibilidade elevada e pensamento visionário. O número 22, o 'Mestre Construtor', representa a capacidade de transformar grandes visões em realidade tangível com esforço disciplinado. O número 33, o 'Mestre Professor', incorpora compaixão, cura e serviço altruísta à humanidade. Embora esses números confiram potencial extraordinário, também trazem tensão interna significativa e desafios que exigem desenvolvimento consciente para serem aproveitados."
+  },
+  {
+    question: "Como a numerologia se relaciona com a astrologia?",
+    answer: "A numerologia e a astrologia são sistemas antigos profundamente interconectados que ambos buscam entender a natureza humana e o destino através de padrões cósmicos. Na numerologia caldeia, cada número de 1 a 9 é diretamente associado a um planeta regente — Sol (1), Lua (2), Júpiter (3), Rahu (4), Mercúrio (5), Vênus (6), Ketu (7), Saturno (8) e Marte (9). Esta conexão planetária significa que seu número de nome e número do Caminho de Vida carregam significado astrológico além de seu valor numérico. Muitos praticantes usam ambos os sistemas juntos para uma leitura mais abrangente, referenciando cruzadamente números de nome com mapas de nascimento, trânsitos planetários e características do zodíaco para alcançar insights mais profundos e matizados."
+  },
+  {
+    question: "A numerologia de nome é cientificamente comprovada?",
+    answer: "A numerologia de nome não é reconhecida como ciência pela comunidade científica mainstream, e não há estudos revisados por pares que provem conclusivamente uma relação causal entre números de nome e resultados de vida. É melhor entendida como uma prática metafísica e espiritual — similar à astrologia, tarô ou feng shui — que milhões de pessoas ao redor do mundo acham genuinamente significativa e perspicaz. Muitos usuários relatam que as leituras de numerologia ressoam profundamente com suas experiências vividas e fornecem estruturas valiosas para auto-reflexão. No Name Numerology Hub, apresentamos a numerologia como uma ferramenta para exploração pessoal e inspiração, não como substituto para conselho profissional médico, financeiro ou legal."
+  },
+  {
+    question: "A numerologia pode prever minha carreira ou sucesso financeiro?",
+    answer: "A numerologia pode oferecer insights sobre suas forças naturais, inclinações e os tipos de carreiras onde tem mais probabilidade de prosperar, com base em seus números do Caminho de Vida e Expressão. Por exemplo, uma pessoa com Caminho de Vida 1 pode se destacar em papéis de liderança e empreendedorismo, enquanto uma pessoa com Caminho de Vida 7 pode florescer em pesquisa, análise ou buscas espirituais. Alguns numerologistas também analisam 'ciclos de pico' e 'números de ano pessoal' para identificar períodos mais favoráveis para decisões financeiras ou movimentos de carreira. No entanto, a numerologia deve ser vista como uma bússola orientadora em vez de uma bola de cristal — o sucesso no mundo real depende de suas ações, habilidades e circunstâncias tanto quanto qualquer padrão cósmico."
+  },
+  {
+    question: "Com que frequência devo verificar minhas leituras de numerologia?",
+    answer: "Seus números principais de numerologia — como seu Caminho de Vida, Expressão e Impulso da Alma — são fixos e não mudam, então não há necessidade de recalculá-los. No entanto, a numerologia também inclui ciclos dinâmicos como seu Número de Ano Pessoal (que muda a cada ano calendário) e Números de Mês Pessoal que mudam mensalmente, oferecendo orientação oportuna para decisões e planejamento. Verificar seu Número de Ano Pessoal no início de cada ano e revisar números mensais no início de cada mês é uma prática comum e benéfica. Se você está passando por uma transição importante de vida — um novo emprego, uma mudança, uma mudança de relacionamento — isso também pode ser um excelente momento para revisitar seu perfil completo de numerologia para uma perspectiva fresca."
+  }
+];
+---
+
+<Layout
+  title="Perguntas Frequentes"
+  description="Obtenha respostas para as perguntas mais comuns sobre numerologia de nome, sistemas caldeu vs pitagórico, números do Caminho de Vida, números do Impulso da Alma, Números Mestres e mais."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <!-- JSON-LD FAQPage Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.answer
+      }
+    }))
+  })} />
+
+  <!-- Hero / Page Header -->
+  <div class="relative overflow-hidden">
+    <!-- Background Glow -->
+    <div class="absolute -top-40 -z-10 left-1/2 -translate-x-1/2 transform-gpu blur-3xl sm:-top-80" aria-hidden="true">
+      <div class="aspect-[1155/678] w-[36.125rem] bg-gradient-to-tr from-purple-500 to-cyan-400 opacity-20 sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+    </div>
+
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+      <span class="inline-block themed-card text-purple-400 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">FAQ</span>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight themed-text mb-6">
+        Perguntas <span class="gradient-text">Frequentes</span>
+      </h1>
+      <p class="themed-text-2 text-lg leading-relaxed max-w-2xl mx-auto">
+        Tudo o que você precisa saber sobre numerologia de nome — de métodos de cálculo e sistemas a aplicações práticas e insights espirituais.
+      </p>
+    </div>
+  </div>
+
+  <!-- FAQ Accordion -->
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="space-y-4" id="faqAccordion">
+      {faqs.map((faq, i) => (
+        <div class="faq-item themed-card rounded-2xl overflow-hidden">
+          <button
+            class="faq-btn w-full flex items-center justify-between text-left px-6 py-5 themed-text font-medium hover:opacity-80 transition-opacity"
+            aria-expanded="false"
+            data-index={i}
+          >
+            <span class="pr-4 flex items-start gap-3">
+              <span class="themed-text-3 font-mono text-sm mt-0.5 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+              <span>{faq.question}</span>
+            </span>
+            <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease;" data-collapsed="true">
+            <div class="px-6 pb-6 pt-0 ml-9">
+              <p class="themed-text-2 text-sm leading-relaxed">{faq.answer}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="themed-bg-2">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="themed-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+        <!-- Decorative glow -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <span class="text-4xl mb-4 block">🔮</span>
+          <h2 class="text-2xl md:text-3xl font-bold themed-text mb-4">
+            Pronto para Descobrir o <span class="gradient-text">Poder do Seu Nome</span>?
+          </h2>
+          <p class="themed-text-2 mb-8 max-w-lg mx-auto">
+            Use nossa calculadora gratuita de numerologia caldeia para obter seu número de nome, pontuação de compatibilidade, traços de personalidade e mais — instantaneamente.
+          </p>
+          <a
+            href="/pt/name-analysis"
+            class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-cyan-500 text-white px-8 py-3.5 rounded-full font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-purple-500/25"
+          >
+            Analisar Meu Nome
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isCollapsed = answer.getAttribute('data-collapsed') === 'true';
+
+        // Close all others with smooth animation
+        document.querySelectorAll('.faq-answer').forEach(a => {
+          const el = a as HTMLElement;
+          el.style.maxHeight = '0';
+          el.setAttribute('data-collapsed', 'true');
+        });
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (isCollapsed) {
+          // Open this one
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          answer.setAttribute('data-collapsed', 'false');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

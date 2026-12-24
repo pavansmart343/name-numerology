@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const faqs = [
+  {
+    question: "Como a astrologia se conecta com a numerologia?",
+    answer: "Na numerologia caldeia, cada número de 1 a 9 é governado por um planeta específico: Sol (1), Lua (2), Júpiter (3), Rahu (4), Mercúrio (5), Vênus (6), Ketu (7), Saturno (8) e Marte (9). Esta conexão planetária significa que seu número de nome carrega significado astrológico além de seu valor numérico. Quando seu número de nome ressoa com seus planetas regentes (determinados pelo seu mapa de nascimento), é considerado altamente auspicioso."
+  },
+  {
+    question: "Qual planeta governa meu número de nome?",
+    answer: "Cada número de numerologia tem um planeta regente: 1 é governado pelo Sol, 2 pela Lua, 3 por Júpiter, 4 por Rahu, 5 por Mercúrio, 6 por Vênus, 7 por Ketu, 8 por Saturno e 9 por Marte. Use nossa ferramenta de Análise de Nome para descobrir seu número de nome e seu planeta regente correspondente."
+  },
+  {
+    question: "O que é análise astrológica de nome?",
+    answer: "A análise astrológica de nome é uma técnica que combina a numerologia caldeia com a astrologia védica para entender como a vibração numérica do seu nome se alinha com seus planetas regentes e signo do zodíaco. Esta abordagem interdisciplinar oferece um dos níveis mais profundos de análise de nome disponíveis, revelando harmonias e tensões entre sua identidade numerológica e seu mapa astrológico."
+  },
+  {
+    question: "Como alinhar meu nome com meu mapa astrológico?",
+    answer: "Para alinhar seu nome com seu mapa astrológico, primeiro descubra seus planetas regentes através do seu mapa de nascimento. Em seguida, calcule seu número de nome atual usando nossa ferramenta de Análise de Nome. Se houver desarmonia, considere uma correção de nome — alterando ligeiramente a grafia do seu nome para alcançar um número que ressoe com seus planetas dominantes. Consulte um numerologista experiente antes de fazer alterações."
+  }
+];
+---
+
+<Layout
+  title="Análise Astrológica de Nome | Numerologia & Astrologia"
+  description="Descubra a intersecção da numerologia caldeia e astrologia védica. Entenda como seu número de nome se alinha com seus planetas regentes e signo do zodíaco."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <!-- JSON-LD FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="relative overflow-hidden">
+    <!-- Background Glows -->
+    <div class="absolute -top-40 -z-10 left-1/2 -translate-x-1/2 transform-gpu blur-3xl sm:-top-80" aria-hidden="true">
+      <div class="aspect-[1155/678] w-[36.125rem] bg-gradient-to-tr from-purple-500 to-cyan-400 opacity-15 sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+      <span class="inline-block themed-card text-purple-400 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
+        Sabedoria Antiga Combinada
+      </span>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight themed-text mb-6">
+        Análise <span class="gradient-text">Astrológica de Nome</span>
+      </h1>
+      <p class="themed-text-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+        Como os planetas se alinham com seu nome? Explore a intersecção da numerologia caldeia e astrologia védica para insights mais profundos sobre sua identidade e destino.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+        <a href="/pt/name-analysis" class="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-zinc-200 transition-colors">
+          Analisar Meu Nome
+        </a>
+        <a href="/pt/life-path-calculator" class="bg-zinc-900/80 backdrop-blur text-white border border-zinc-800 px-8 py-3 rounded-full font-semibold hover:bg-zinc-800 transition-colors">
+          Calcular Caminho de Vida
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16">
+    
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">A Conexão Planetária na Numerologia</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          A numerologia caldeia e a astrologia védica compartilham uma raiz antiga comum — ambas reconhecem que os números e os planetas estão profundamente interconectados. No sistema caldeu, cada número de 1 a 9 é governado por um corpo celeste específico, criando uma ponte direta entre sua identidade numerológica e seu mapa astrológico.
+        </p>
+        <p>
+          Quando o número do seu nome ressoa harmoniosamente com seus planetas regentes (determinados pela sua data e hora de nascimento), cria-se uma poderosa sinergia. Esta harmonia pode amplificar traços positivos, facilitar o sucesso e criar um senso de alinhamento com seu propósito de vida. Por outro lado, desarmonias entre seu número de nome e seus planetas podem indicar desafios ou áreas onde o crescimento é necessário.
+        </p>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-6 text-center">Correspondências Planeta-Número Caldeias</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="themed-border border-b">
+              <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Número</th>
+              <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Planeta Regente</th>
+              <th class="py-3 px-4 text-sm font-semibold themed-text uppercase tracking-wider">Qualidades</th>
+            </tr>
+          </thead>
+          <tbody class="themed-text-2">
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-purple-400">1</td>
+              <td class="py-3 px-4">Sol ☀️</td>
+              <td class="py-3 px-4">Liderança, vitalidade, individualidade, autoridade</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-cyan-400">2</td>
+              <td class="py-3 px-4">Lua 🌙</td>
+              <td class="py-3 px-4">Intuição, sensibilidade, emoção, nutrição</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-pink-400">3</td>
+              <td class="py-3 px-4">Júpiter 🪐</td>
+              <td class="py-3 px-4">Expansão, sabedoria, otimismo, abundância</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-yellow-400">4</td>
+              <td class="py-3 px-4">Rahu 🌑</td>
+              <td class="py-3 px-4">Inovação, quebra de padrões, originalidade, tecnologia</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-green-400">5</td>
+              <td class="py-3 px-4">Mercúrio ☿️</td>
+              <td class="py-3 px-4">Comunicação, intelecto, adaptabilidade, viagem</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-orange-400">6</td>
+              <td class="py-3 px-4">Vênus 💎</td>
+              <td class="py-3 px-4">Amor, beleza, harmonia, criatividade artística</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-blue-400">7</td>
+              <td class="py-3 px-4">Ketu 🔮</td>
+              <td class="py-3 px-4">Espiritualidade, misticismo, introspecção, libertação</td>
+            </tr>
+            <tr class="themed-border border-b">
+              <td class="py-3 px-4 font-bold text-red-400">8</td>
+              <td class="py-3 px-4">Saturno 🪨</td>
+              <td class="py-3 px-4">Disciplina, carma, autoridade, realização material</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-bold text-zinc-400">9</td>
+              <td class="py-3 px-4">Marte ♂️</td>
+              <td class="py-3 px-4">Energia, coragem, ação, humanitarismo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">Harmonia Nome-Planeta</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          Para descobrir se seu nome está em harmonia com seus planetas regentes, primeiro calcule seu número de nome usando nossa ferramenta de <a href="/pt/name-analysis" class="text-purple-400 hover:underline">Análise de Nome</a>. Em seguida, obtenha seu mapa de nascimento astrológico para identificar seus planetas dominantes.
+        </p>
+        <p>
+          Se o número do seu nome corresponder ao planeta que é forte em seu mapa (por exemplo, você tem Sol forte e seu número de nome é 1), isso é considerado altamente auspicioso. Esta ressonância pode amplificar as qualidades positivas associadas a esse planeta e facilitar o sucesso em áreas governadas por ele.
+        </p>
+        <p>
+          Se houver desarmonia, alguns praticantes recomendam a correção de nome — alterando ligeiramente a grafia do seu nome para alcançar um número mais harmonioso. No entanto, isso deve ser feito com cuidado e, idealmente, sob a orientação de um numerologista experiente, pois o novo nome deve ser usado consistentemente para ter efeito.
+        </p>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">Números Mestres e Planetas</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          Os Números Mestres 11, 22 e 33 carregam uma energia planetária composta. Por exemplo, o 11 (1+1=2) combina a energia do Sol e da Lua — liderança com intuição, autoridade com sensibilidade. O 22 (2+2=4) combina Lua e Rahu — intuição com inovação. O 33 (3+3=6) combina Júpiter e Vênus — sabedoria com amor.
+        </p>
+        <p>
+          Estas combinações criam vibrações complexas e poderosas que podem ser especialmente auspiciosas quando alinhadas com mapas que mostram forte influência dos planetas componentes. Pessoas com Números Mestres em seu nome muitas vezes sentem um chamado espiritual ou propósito elevado que reflete esta energia planetária sintetizada.
+        </p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Perguntas Frequentes</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

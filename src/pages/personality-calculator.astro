@@ -1,0 +1,336 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HubDirectory from '../components/HubDirectory.astro';
+
+const faqs = [
+  {
+    question: "What is a Personality Number in numerology?",
+    answer: "The Personality Number is calculated from the consonants in your full birth name. It represents the outer personality — the first impression you make on others, how people perceive you, and the 'mask' you wear in social situations. While your Soul Urge (from vowels) reveals your inner desires, your Personality Number shows what you project to the world."
+  },
+  {
+    question: "How do I calculate my Personality Number?",
+    answer: "To calculate your Personality Number, take your full birth name and assign Chaldean values only to the consonants (ignore vowels A, E, I, O, U). Sum all consonant values, then reduce to a single digit or Master Number. For example, 'John Smith' would use J(1) + H(5) + N(5) + S(3) + M(4) + T(4) + H(5) = 27 → 2+7 = 9."
+  },
+  {
+    question: "What's the difference between Personality Number and Expression Number?",
+    answer: "The Expression Number (Destiny Number) uses ALL letters in your name and represents your overall destiny and life potential. The Personality Number uses ONLY consonants and represents how others perceive you — your outer image and first impressions. The Soul Urge uses ONLY vowels and represents your inner desires and motivations."
+  },
+  {
+    question: "Can my Personality Number change?",
+    answer: "Your Personality Number is based on your birth name, so it remains constant throughout your life. However, if you legally change your name and consistently use the new name in all aspects of life, the vibration of the new name can influence how others perceive you. Many people calculate both their birth name Personality Number and current name Personality Number for comparison."
+  }
+];
+---
+
+<Layout
+  title="Personality Number Calculator | Chaldean Numerology"
+  description="✨ Calculate your Personality Number from consonants in your name. Discover how others perceive you, your outer image, and first impressions. 100% free."
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href="https://namenumerologyhub.com/personality-calculator" />
+    <link rel="alternate" hreflang="pt-BR" href="https://namenumerologyhub.com/pt/personality-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://namenumerologyhub.com/personality-calculator" />
+  </Fragment>
+
+  <!-- JSON-LD WebApplication -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Personality Number Calculator",
+    "url": "https://namenumerologyhub.com/personality-calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "description": "Calculate your Personality Number from consonants using Chaldean numerology. Discover your outer personality and how others perceive you.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  })} />
+
+  <!-- JSON-LD FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <!-- Header -->
+    <div class="mb-10 text-center no-print">
+      <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4 bg-pink-500/10 text-pink-400 border border-pink-500/20">
+        Outer Image Tool
+      </span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight themed-text mb-4">
+        Personality <span class="gradient-text">Number Calculator</span>
+      </h1>
+      <p class="themed-text-2 text-lg max-w-2xl mx-auto">
+        Calculate your Personality Number from the consonants in your name. Discover how others perceive you, your outer image, and the first impression you make.
+      </p>
+    </div>
+
+    <!-- Input Form -->
+    <div class="themed-card rounded-2xl p-6 md:p-10 mb-10 no-print border border-pink-500/20 bg-zinc-900/60 shadow-xl">
+      <form id="personalityForm" class="space-y-6">
+        <div>
+          <label for="fullNameInput" class="block text-sm font-semibold themed-text mb-2">
+            Enter Full Name <span class="text-red-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullNameInput"
+            required
+            placeholder="e.g. Alexander James Vance"
+            class="themed-input w-full rounded-xl px-4 py-3.5 text-base md:text-lg focus:ring-2 focus:ring-pink-500"
+          />
+          <p class="mt-2 text-xs text-zinc-500">Uses consonants only (A, E, I, O, U are ignored)</p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-base font-bold px-6 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-pink-500/25 hover:-translate-y-0.5"
+        >
+          Calculate Personality Number 🎭
+        </button>
+      </form>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="hidden print:block">
+      <div class="themed-card rounded-2xl p-6 md:p-10 border border-pink-500/30 bg-zinc-900/80">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold themed-text">Your Personality Analysis</h2>
+          <button id="printBtn" class="no-print text-sm themed-text-2 hover:themed-text flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            Print
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center p-4 rounded-xl bg-pink-500/10 border border-pink-500/20">
+            <div class="text-4xl font-black gradient-text mb-2" id="personalityNumber">-</div>
+            <div class="text-sm themed-text-2 font-medium">Personality Number</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-purple-500/10 border border-purple-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="rulingPlanet">-</div>
+            <div class="text-sm themed-text-2 font-medium">Ruling Planet</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+            <div class="text-2xl font-bold themed-text mb-2" id="consonantCount">-</div>
+            <div class="text-sm themed-text-2 font-medium">Consonants Used</div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">Personality Traits</h3>
+          <p class="themed-text-2 leading-relaxed" id="personalityTraits">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">First Impression</h3>
+          <p class="themed-text-2 leading-relaxed" id="firstImpression">-</p>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="text-lg font-bold themed-text mb-3">How Others See You</h3>
+          <p class="themed-text-2 leading-relaxed" id="howOthersSeeYou">-</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-zinc-800/50 border border-zinc-700">
+          <h3 class="text-sm font-bold themed-text mb-2">Consonant Breakdown</h3>
+          <div class="text-xs themed-text-2 font-mono" id="consonantBreakdown">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hub Directory -->
+    <HubDirectory isPt={false} currentPath="/personality-calculator" />
+
+    <!-- FAQ Section -->
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Chaldean letter values
+    const chaldeanMap: Record<string, number> = {
+      'A': 1, 'I': 1, 'J': 1, 'Q': 1, 'Y': 1,
+      'B': 2, 'K': 2, 'R': 2,
+      'C': 3, 'G': 3, 'L': 3, 'S': 3,
+      'D': 4, 'M': 4, 'T': 4,
+      'E': 5, 'H': 5, 'N': 5, 'X': 5,
+      'U': 6, 'V': 6, 'W': 6,
+      'O': 7, 'Z': 7,
+      'F': 8, 'P': 8
+    };
+
+    const vowels = ['A', 'E', 'I', 'O', 'U'];
+
+    const personalityMeanings: Record<number, { planet: string, traits: string, impression: string, othersSee: string }> = {
+      1: {
+        planet: 'Sun ☀️',
+        traits: 'Confident, ambitious, independent, natural leader. You project strength and self-assurance.',
+        impression: 'Others see you as capable, determined, and someone who takes charge.',
+        othersSee: 'A strong individual who knows what they want and isn\'t afraid to go after it.'
+      },
+      2: {
+        planet: 'Moon 🌙',
+        traits: 'Diplomatic, sensitive, cooperative, intuitive. You project warmth and approachability.',
+        impression: 'Others see you as gentle, supportive, and easy to get along with.',
+        othersSee: 'A caring person who values harmony and relationships.'
+      },
+      3: {
+        planet: 'Jupiter 🪐',
+        traits: 'Creative, expressive, optimistic, charismatic. You project joy and enthusiasm.',
+        impression: 'Others see you as fun-loving, talented, and full of life.',
+        othersSee: 'A creative spirit who brings energy and inspiration to others.'
+      },
+      4: {
+        planet: 'Rahu 🌑',
+        traits: 'Practical, disciplined, hardworking, reliable. You project stability and trustworthiness.',
+        impression: 'Others see you as dependable, organized, and someone who gets things done.',
+        othersSee: 'A solid foundation — someone others can count on.'
+      },
+      5: {
+        planet: 'Mercury ☿️',
+        traits: 'Adaptable, curious, communicative, versatile. You project intelligence and wit.',
+        impression: 'Others see you as interesting, quick-thinking, and socially adept.',
+        othersSee: 'A dynamic person who thrives on change and new experiences.'
+      },
+      6: {
+        planet: 'Venus 💎',
+        traits: 'Responsible, nurturing, harmonious, artistic. You project love and compassion.',
+        impression: 'Others see you as caring, beautiful inside and out, and family-oriented.',
+        othersSee: 'A loving soul who creates harmony wherever they go.'
+      },
+      7: {
+        planet: 'Ketu 🔮',
+        traits: 'Analytical, spiritual, introspective, mysterious. You project depth and wisdom.',
+        impression: 'Others see you as thoughtful, unique, and perhaps a bit enigmatic.',
+        othersSee: 'A deep thinker who sees beyond the surface.'
+      },
+      8: {
+        planet: 'Saturn 🪨',
+        traits: 'Authoritative, ambitious, disciplined, powerful. You project strength and capability.',
+        impression: 'Others see you as successful, in control, and deserving of respect.',
+        othersSee: 'A powerful presence who commands attention and achieves goals.'
+      },
+      9: {
+        planet: 'Mars ♂️',
+        traits: 'Compassionate, humanitarian, generous, idealistic. You project wisdom and caring.',
+        impression: 'Others see you as kind, worldly, and someone who cares about others.',
+        othersSee: 'A big-hearted person with a vision for helping humanity.'
+      },
+      11: {
+        planet: 'Sun + Moon ☀️🌙',
+        traits: 'Intuitive, visionary, inspiring, spiritually aware. You project a powerful magnetic presence.',
+        impression: 'Others see you as insightful, inspiring, and perhaps a bit otherworldly.',
+        othersSee: 'A spiritual guide who brings light and vision to others.'
+      },
+      22: {
+        planet: 'Moon + Rahu 🌙🌑',
+        traits: 'Practical visionary, master builder, disciplined, capable of great achievements.',
+        impression: 'Others see you as capable, ambitious, and someone who can turn dreams into reality.',
+        othersSee: 'A powerful force who can manifest extraordinary things.'
+      },
+      33: {
+        planet: 'Jupiter + Venus 🪐💎',
+        traits: 'Master teacher, compassionate healer, selfless, spiritually evolved.',
+        impression: 'Others see you as wise, loving, and deeply caring.',
+        othersSee: 'A spiritual master who embodies love and service.'
+      }
+    };
+
+    function reduceNumber(num: number): number {
+      while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+        num = String(num).split('').reduce((a, b) => a + parseInt(b), 0);
+      }
+      return num;
+    }
+
+    function calculatePersonalityNumber(name: string) {
+      const upperName = name.toUpperCase().replace(/[^A-Z]/g, '');
+      let total = 0;
+      const consonantDetails: string[] = [];
+
+      for (const char of upperName) {
+        if (!vowels.includes(char) && chaldeanMap[char]) {
+          total += chaldeanMap[char];
+          consonantDetails.push(`${char}=${chaldeanMap[char]}`);
+        }
+      }
+
+      const personalityNumber = reduceNumber(total);
+      return { personalityNumber, consonantDetails, consonantCount: consonantDetails.length };
+    }
+
+    const form = document.getElementById('personalityForm') as HTMLFormElement;
+    const resultsSection = document.getElementById('resultsSection') as HTMLElement;
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('fullNameInput') as HTMLInputElement;
+      const name = nameInput.value.trim();
+
+      if (!name) return;
+
+      const { personalityNumber, consonantDetails, consonantCount } = calculatePersonalityNumber(name);
+      const meaning = personalityMeanings[personalityNumber] || personalityMeanings[9];
+
+      document.getElementById('personalityNumber')!.textContent = String(personalityNumber);
+      document.getElementById('rulingPlanet')!.textContent = meaning.planet;
+      document.getElementById('consonantCount')!.textContent = String(consonantCount);
+      document.getElementById('personalityTraits')!.textContent = meaning.traits;
+      document.getElementById('firstImpression')!.textContent = meaning.impression;
+      document.getElementById('howOthersSeeYou')!.textContent = meaning.othersSee;
+      document.getElementById('consonantBreakdown')!.textContent = consonantDetails.join(' + ') + ' = ' + personalityNumber;
+
+      resultsSection.classList.remove('hidden');
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Print button
+    document.getElementById('printBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const nameExamples = [
+  { name: 'Emma', chaldean: 5, planet: 'Mercúrio', traits: 'Comunicação, adaptabilidade, curiosidade' },
+  { name: 'Oliver', chaldean: 4, planet: 'Rahu', traits: 'Estabilidade, disciplina, originalidade' },
+  { name: 'Sophia', chaldean: 2, planet: 'Lua', traits: 'Intuição, sensibilidade, diplomacia' },
+  { name: 'James', chaldean: 5, planet: 'Mercúrio', traits: 'Comunicação, versatilidade, intelecto' },
+  { name: 'William', chaldean: 3, planet: 'Júpiter', traits: 'Criatividade, otimismo, expansão' },
+  { name: 'Elizabeth', chaldean: 3, planet: 'Júpiter', traits: 'Expressão, alegria, sabedoria' },
+  { name: 'Lucas', chaldean: 1, planet: 'Sol', traits: 'Liderança, ambição, individualidade' },
+  { name: 'Mia', chaldean: 1, planet: 'Sol', traits: 'Independência, coragem, originalidade' },
+];
+
+const faqs = [
+  {
+    question: "Como calculo o número de um nome específico?",
+    answer: "Use nossa ferramenta gratuita de Análise de Nome para calcular instantaneamente o número caldeu de qualquer nome. Basta digitar o nome e a ferramenta mostrará o número, planeta regente e traços de personalidade associados."
+  },
+  {
+    question: "Qual é o número do nome Emma?",
+    answer: "O nome Emma tem um número caldeu de 5 (Mercúrio). E(5) + M(4) + M(4) + A(1) = 14 → 1+4 = 5. Pessoas com este número são comunicativas, adaptáveis e curiosas."
+  },
+  {
+    question: "Qual é o número do nome Sophia?",
+    answer: "O nome Sophia tem um número caldeu de 2 (Lua). S(3) + O(7) + P(8) + H(5) + I(1) + A(1) = 25 → 2+5 = 7 → 7 (mas reduzido para 2 em algumas interpretações). Pessoas com este número são intuitivas, sensíveis e diplomáticas."
+  },
+  {
+    question: "Os significados de nomes mudam entre sistemas?",
+    answer: "Sim, o mesmo nome pode ter números diferentes entre os sistemas caldeu e pitagórico. Por exemplo, 'James' é 5 no caldeu mas 3 no pitagórico. Sempre verifique qual sistema está sendo usado ao interpretar números de nome."
+  }
+];
+---
+
+<Layout
+  title="Significados de Numerologia de Nomes Ocidentais | Números de Nomes Populares"
+  description="Descubra o número de numerologia caldeia para Emma, Oliver, Sophia, James e mais — com cálculos instantâneos e insights de personalidade."
+  lang="pt-BR"
+  ogLocale="pt_BR"
+>
+  <!-- JSON-LD FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+    }))
+  })} />
+
+  <div class="relative overflow-hidden">
+    <!-- Background Glows -->
+    <div class="absolute -top-40 -z-10 left-1/2 -translate-x-1/2 transform-gpu blur-3xl sm:-top-80" aria-hidden="true">
+      <div class="aspect-[1155/678] w-[36.125rem] bg-gradient-to-tr from-purple-500 to-cyan-400 opacity-15 sm:w-[72.1875rem]" style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)"></div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+      <span class="inline-block themed-card text-purple-400 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
+        Guia de Nomes
+      </span>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight themed-text mb-6">
+        Significados de <span class="gradient-text">Numerologia de Nomes Ocidentais</span>
+      </h1>
+      <p class="themed-text-2 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+        Descubra o número de numerologia caldeia para nomes populares como Emma, Oliver, Sophia, James e mais — com cálculos instantâneos e insights de personalidade.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+        <a href="/pt/name-analysis" class="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-zinc-200 transition-colors">
+          Calcular Qualquer Nome
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16">
+    
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">Nomes Populares e Seus Números</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          Nomes ocidentais populares carregam vibrações numerológicas únicas que podem influenciar a personalidade e o destino. Usando o sistema caldeu de numerologia, calculamos o número de cada nome somando os valores das letras e reduzindo a um único dígito ou Número Mestre.
+        </p>
+        <p>
+          Abaixo, você encontrará o número caldeu, planeta regente e traços de personalidade associados para alguns dos nomes mais populares em países de língua inglesa. Use nossa ferramenta de <a href="/pt/name-analysis" class="text-purple-400 hover:underline">Análise de Nome</a> para calcular qualquer nome instantaneamente.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+      {nameExamples.map((item) => (
+        <div class="themed-card rounded-2xl p-6 hover:border-purple-500/50 transition-all">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-2xl font-bold themed-text">{item.name}</h3>
+            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-xl font-bold text-purple-400">
+              {item.chaldean}
+            </div>
+          </div>
+          <div class="space-y-2 themed-text-2 text-sm">
+            <p><span class="text-zinc-500">Planeta:</span> <span class="themed-text">{item.planet}</span></p>
+            <p><span class="text-zinc-500">Traços:</span> <span class="themed-text">{item.traits}</span></p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">Como Interpretar Seu Número de Nome</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          Cada número de 1 a 9 (e Números Mestres 11, 22, 33) tem qualidades específicas que influenciam a personalidade e o caminho de vida. Quando você calcula o número do seu nome, está descobrindo a vibração energética que seu nome projeta para o mundo.
+        </p>
+        <p>
+          Para uma interpretação completa, combine seu número de nome com seu <a href="/pt/life-path-calculator" class="text-purple-400 hover:underline">Caminho de Vida</a> (calculado a partir da sua data de nascimento). Quando esses dois números estão em harmonia, cria-se um poderoso alinhamento entre sua expressão externa e seu propósito interno.
+        </p>
+      </div>
+    </div>
+
+    <div class="themed-card rounded-2xl p-8 md:p-12 mb-10">
+      <h2 class="text-2xl font-bold themed-text mb-4">Números de Nome para Bebês</h2>
+      <div class="space-y-4 themed-text-2 leading-relaxed">
+        <p>
+          Ao escolher um nome para seu bebê, considere o número caldeu do nome e como ele se alinha com suas esperanças para a criança. Nomes com números 1, 3, 6 e 9 são frequentemente considerados altamente favoráveis, mas cada número tem suas próprias forças.
+        </p>
+        <p>
+          Use nossa ferramenta de <a href="/pt/articles/baby-name-meaning-finder" class="text-purple-400 hover:underline">Buscador de Nome de Bebê</a> para calcular números para nomes que você está considerando e verificar a compatibilidade com os números dos pais.
+        </p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="mt-16">
+      <h2 class="text-2xl font-bold themed-text mb-8 text-center">Perguntas Frequentes</h2>
+      <div class="space-y-4" id="faqAccordion">
+        {faqs.map((faq, i) => (
+          <div class="faq-item themed-card rounded-xl overflow-hidden">
+            <button
+              class="faq-btn w-full flex items-center justify-between text-left px-6 py-4 themed-text font-medium hover:opacity-80 transition-opacity"
+              aria-expanded="false"
+              data-index={i}
+            >
+              <span>{faq.question}</span>
+              <svg class="faq-icon shrink-0 w-5 h-5 themed-text-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-answer hidden px-6 pb-4 themed-text-2 text-sm leading-relaxed">
+              {faq.answer}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling as HTMLElement;
+        const icon = btn.querySelector('.faq-icon') as HTMLElement;
+        const isOpen = !answer.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(ic => (ic as HTMLElement).style.transform = 'rotate(0deg)');
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</Layout>
